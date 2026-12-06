@@ -1,0 +1,19 @@
+# decisions.md — DECISIONS
+
+Owner: Manish. Add a row for every new library, stack change or product decision. Format: ID, date, decision, why, source.
+| ID | Date | Decision | Why | Source |
+|---|---|---|---|---|
+| DEC-01 | 2026-12-05 | React + Vite + FastAPI instead of Streamlit | Distinct, controllable design; real web app; typed contract | Team choice after Stage 1 deck |
+| DEC-02 | 2026-12-05 | Contested or unknown legal situations return NEEDS_REVIEW, not NOT_ELIGIBLE | Section 479(2) wording ("more than one offence or multiple cases") is read differently by courts and commentators | docs/law-rules.md section 4 (LiveLaw, Bar & Bench, Karnataka HC report) |
+| DEC-03 | 2026-12-05 | The generated application is a Section 479(3) application by the Jail Superintendent | The law places that duty on the Superintendent | docs/law-rules.md section 1 |
+| DEC-04 | 2026-12-05 | OCR = Tesseract (eng+hin) with Gemini vision fallback; no EasyOCR/PyTorch | Free-host memory limits; Tesseract works offline | docs/deployment.md |
+| DEC-05 | 2026-12-05 | Results computed at read time; audit_log stores immutable snapshots | Days overdue change daily; auditability | docs/schema.md section 1 |
+| DEC-06 | 2026-12-05 | SQLite with reseed on start | Free hosting has an ephemeral filesystem | Render free-tier docs |
+| DEC-07 | 2026-12-05 | docs/ is owned by Manish; each person reports in reports/<name>/; AI scratch files go in scratch/ (git-ignored) | Three people with identical AI doc templates would collide | docs/team-workflow.md |
+| DEC-08 | 2026-12-05 | Analysis runs in one request; split into upload and poll only if the host times out | Simpler; typical run under 20 s | docs/architecture.md section 14 |
+
+## What changed since the idea submission (copy into the Stage 2 document)
+- Streamlit dashboard became a React web app (DEC-01).
+- "Pending cases means not eligible" became a NEEDS_REVIEW flag (DEC-02).
+- "Draft bail application" became a Section 479(3) application by the Jail Superintendent (DEC-03).
+- Tesseract and Gemini vision replaced EasyOCR (DEC-04).
