@@ -1,7 +1,9 @@
 fastapi
+google-genai
 httpx
 pydantic
 pypdf
+pypdfium2
 pytesseract
 pytest
 ruff

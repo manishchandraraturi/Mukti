@@ -3,9 +3,9 @@
 Owner: Manish only. Update after EVERY merged slice and every completed phase. Any AI session starts by reading this file.
 
 ## Current status
-- Current phase: **P2 / P4** (P0 and P1 DONE)
+- Current phase: **P5** (P0, P1, P4 DONE)
 - Last checkpoint accepted: CP1 (P0 + P1)
-- Next slice: P2-a (Shreesha) / P4-a (Manish)
+- Next slice: P5-b (Manish) / P2-a (Shreesha)
 - Demo cut line: end of P7 (24 Dec 2026)
 - Submission target: 3 Jan 2027 (deadline 5 Jan 2027 11:59 pm)
 
@@ -16,8 +16,8 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | P1 | DONE | P1-a, P1-b DONE (Ledger tokens, base components, AppShell, health chips) |
 | P2 | NOT STARTED | |
 | P3 | NOT STARTED | |
-| P4 | NOT STARTED | |
-| P5 | NOT STARTED | |
+| P4 | DONE | P4-a, P4-b DONE (regex extractors with spans, magic bytes, pypdf, offline pipeline) |
+| P5 | IN PROGRESS | P5-a DONE (Tesseract + Gemini vision OCR) |
 | P6 | NOT STARTED | |
 | P7 | NOT STARTED | |
 | P8 | NOT STARTED | |
@@ -54,6 +54,9 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | Pytest | 9.2.0 |
 | Ruff | 0.17.7 |
 | pytesseract | 0.3.13 |
+| pypdf | 7.3.1 |
+| pypdfium2 | 5.15.2 |
+| google-genai | 3.9.0 |
 | React | 19.3.1 |
 | React Router DOM | 7.18.7 |
 | Vite | 6.4.6 |
@@ -66,7 +69,7 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | @fontsource/ibm-plex-mono | 5.3.2 |
 
 ## Important decisions
-See docs/decisions.md (DEC-01 to DEC-09).
+See docs/decisions.md (DEC-01 to DEC-10).
 
 ## Known bugs and issues
 None yet.
@@ -75,6 +78,7 @@ None yet.
 Format: `YYYY-MM-DD — Pn — what changed — evidence link`.
 - 2026-12-11 — P0 — Repo structure, backend skeleton + `/api/health`, frontend Vite+React+Tailwind scaffold, `Dockerfile`, `render.yaml`, CI workflow — `reports/manish/P0-b.md`, `reports/manish/P0-c.md`, `reports/shreesha/P0-d.md`
 - 2026-12-11 — P1 — The Ledger design tokens, `@fontsource` typography, 14 base components, `AppShell`, live health footer chips, doodle empty states — `reports/manish/P1-a.md`, `reports/manish/P1-b.md`
+- 2026-12-11 — P4 — Deterministic offline regex extractors with evidence spans, magic-byte file detection, pypdf text-layer extraction, and offline extract_case pipeline — `reports/manish/P4-a.md`, `reports/manish/P4-b.md`
 
 ## Rule
 This file must be updated every time a slice is merged and every time a phase is completed, so the next AI session does not repeat work or get confused. If this file disagrees with the code, fix this file in the same PR.

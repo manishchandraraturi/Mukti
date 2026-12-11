@@ -7,8 +7,8 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
-from app.extraction.errors import OcrNotConfiguredError
 from app.extraction.file_detect import detect_file_type, validate_size
+from app.extraction.ocr import ocr_to_text
 from app.extraction.pdf_text import extract_pdf_text
 from app.extraction.regex_extract import ExtractedField, regex_extract
 
@@ -53,10 +53,12 @@ def _extract_text_from_input(
     if detected.kind == "pdf":
         pdf_res = extract_pdf_text(data)
         if pdf_res.needs_ocr:
-            raise OcrNotConfiguredError("Scanned PDF requires OCR, which is not configured.")
+            ocr_res = ocr_to_text(data, detected.mime)
+            return ocr_res.text, {"backend": ocr_res.backend, "status": "ok"}
         return pdf_res.text, {"backend": "pypdf", "status": "ok"}
 
-    raise OcrNotConfiguredError("Image input requires OCR, which is not configured.")
+    ocr_res = ocr_to_text(data, detected.mime)
+    return ocr_res.text, {"backend": ocr_res.backend, "status": "ok"}
 
 
 def _resolve_ai_status(settings: Settings) -> dict[str, Any]:
