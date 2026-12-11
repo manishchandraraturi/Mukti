@@ -75,7 +75,7 @@ class ExtractedField(BaseModel):
 
     value: Any | None
     confidence: float
-    source: Literal["regex", "default", "missing"]
+    source: Literal["regex", "llm", "merged", "default", "missing"]
     evidence: EvidenceSpan | None = None
 
 
