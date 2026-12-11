@@ -3,17 +3,17 @@
 Owner: Manish only. Update after EVERY merged slice and every completed phase. Any AI session starts by reading this file.
 
 ## Current status
-- Current phase: **P0** (not started)
-- Last checkpoint accepted: none
-- Next slice: P0-a
+- Current phase: **P2 / P4** (P0 and P1 DONE)
+- Last checkpoint accepted: CP1 (P0 + P1)
+- Next slice: P2-a (Shreesha) / P4-a (Manish)
 - Demo cut line: end of P7 (24 Dec 2026)
 - Submission target: 3 Jan 2027 (deadline 5 Jan 2027 11:59 pm)
 
 ## Phase status
 | Phase | Status | Notes |
 |---|---|---|
-| P0 | NOT STARTED | |
-| P1 | NOT STARTED | |
+| P0 | DONE | P0-a, P0-b, P0-c DONE; P0-d PARTIAL (backend health test waits on P0-b merge) |
+| P1 | DONE | P1-a, P1-b DONE (Ledger tokens, base components, AppShell, health chips) |
 | P2 | NOT STARTED | |
 | P3 | NOT STARTED | |
 | P4 | NOT STARTED | |
@@ -35,9 +35,9 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | google-genai is the Gemini SDK; AI Studio issues free keys; JSON response schema supported | VERIFIED (Dec 2026 search) | ai.google.dev/gemini-api/docs |
 | BNSS Section 479 structure (one-half, one-third, exclusions, 479(2), 479(3)) | VERIFIED from secondary sources; primary text UNVERIFIED | docs/law-rules.md section 1; law student confirms |
 | NCRB 75.8% undertrial figure; 951/334 MHA drive; Supreme Court direction | UNVERIFIED primary (press reports) | Vaishnavi checks the NCRB PDF and PIB in P8 |
-| Exact package versions (React, Vite, FastAPI, SQLModel, reportlab, pytest, etc.) | UNVERIFIED | agent records the installed versions here in P0 |
+| Exact package versions (React, Vite, FastAPI, SQLModel, reportlab, pytest, etc.) | VERIFIED (P0/P1 packages) | Recorded below from P0-b to P1-b reports (remaining backend DB/PDF packages recorded on install) |
 | Gemini free-tier limits and current Flash model name | UNVERIFIED | Manish reads AI Studio; sets GEMINI_MODEL |
-| @fontsource package names; openapi-typescript usage | UNVERIFIED | agent checks on install and records |
+| @fontsource package names; openapi-typescript usage | PARTIAL | @fontsource packages verified in P1-a; openapi-typescript pending P6 |
 | Freebuff on native Windows | UNVERIFIED | Shreesha checks codebuff.com/docs; Plan B exists |
 | Render free memory limit (community note: 512 MB) | UNVERIFIED | Render dashboard |
 | Kaggle free GPU quota | UNVERIFIED | notebook runs on CPU anyway |
@@ -45,20 +45,36 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 ## Installed versions (fill in P0)
 | Tool or library | Version |
 |---|---|
-| Python | <fill in> |
-| Node | <fill in> |
-| FastAPI | <fill in> |
-| React | <fill in> |
+| Python | 3.11.9 (backend venv; Shreesha: 3.13.0) |
+| Node | 24.15.0 (npm 11.12.1) |
+| FastAPI | 0.167.0 |
+| Pydantic | 2.14.4 |
+| Uvicorn | 0.56.0 |
+| Starlette | 1.10.0 |
+| Pytest | 9.2.0 |
+| Ruff | 0.17.7 |
+| pytesseract | 0.3.13 |
+| React | 19.3.1 |
+| React Router DOM | 7.18.7 |
+| Vite | 6.4.6 |
+| Vitest | 5.1.2 |
+| TypeScript | 5.9.3 |
+| Tailwind CSS | 3.4.19 |
+| lucide-react | 1.90.0 |
+| @fontsource/source-serif-4 | 5.3.2 |
+| @fontsource/ibm-plex-sans | 5.3.1 |
+| @fontsource/ibm-plex-mono | 5.3.2 |
 
 ## Important decisions
-See docs/decisions.md (DEC-01 to DEC-08).
+See docs/decisions.md (DEC-01 to DEC-09).
 
 ## Known bugs and issues
 None yet.
 
 ## Change log after each phase
 Format: `YYYY-MM-DD — Pn — what changed — evidence link`.
-- (nothing yet)
+- 2026-12-11 — P0 — Repo structure, backend skeleton + `/api/health`, frontend Vite+React+Tailwind scaffold, `Dockerfile`, `render.yaml`, CI workflow — `reports/manish/P0-b.md`, `reports/manish/P0-c.md`, `reports/shreesha/P0-d.md`
+- 2026-12-11 — P1 — The Ledger design tokens, `@fontsource` typography, 14 base components, `AppShell`, live health footer chips, doodle empty states — `reports/manish/P1-a.md`, `reports/manish/P1-b.md`
 
 ## Rule
 This file must be updated every time a slice is merged and every time a phase is completed, so the next AI session does not repeat work or get confused. If this file disagrees with the code, fix this file in the same PR.

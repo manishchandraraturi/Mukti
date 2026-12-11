@@ -11,6 +11,7 @@ Owner: Manish. Add a row for every new library, stack change or product decision
 | DEC-06 | 2026-12-05 | SQLite with reseed on start | Free hosting has an ephemeral filesystem | Render free-tier docs |
 | DEC-07 | 2026-12-05 | docs/ is owned by Manish; each person reports in reports/<name>/; AI scratch files go in scratch/ (git-ignored) | Three people with identical AI doc templates would collide | docs/team-workflow.md |
 | DEC-08 | 2026-12-05 | Analysis runs in one request; split into upload and poll only if the host times out | Simpler; typical run under 20 s | docs/architecture.md section 14 |
+| DEC-09 | 2026-12-11 | Add slowapi for FastAPI rate limiting | Protect public endpoints (especially /api/analyze) from abuse on free-tier hosting | docs/architecture.md section 2, docs/security.md |
 
 ## What changed since the idea submission (copy into the Stage 2 document)
 - Streamlit dashboard became a React web app (DEC-01).

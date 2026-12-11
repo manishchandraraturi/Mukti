@@ -24,7 +24,7 @@ External: Gemini API (optional), Tesseract (optional, in Docker image)
 |---|---|---|
 | Frontend | React + Vite + TypeScript, React Router, TanStack Query, Tailwind CSS (theme = our tokens) | Full control of a distinctive UI; agents know it well; typed API client |
 | Frontend extras | lucide-react (icons), @fontsource packages (self-hosted fonts), vitest, Playwright, openapi-typescript | Small, accessible, no CDN dependence |
-| Backend | Python 3.11+, FastAPI, Pydantic v2, SQLModel (SQLAlchemy), uvicorn | One language for engine, extraction and API; automatic OpenAPI |
+| Backend | Python 3.11+, FastAPI, Pydantic v2, SQLModel (SQLAlchemy), uvicorn, slowapi | One language for engine, extraction and API; automatic OpenAPI; rate limiting (DEC-09) |
 | Database | SQLite file (`DATABASE_URL`) | Zero setup; hosting disk is ephemeral so the app reseeds on start |
 | OCR | Tesseract (eng+hin) via pytesseract; fallback Gemini vision | Offline-capable OCR; fallback when Tesseract missing |
 | AI | Google Gemini via the `google-genai` SDK (model from `GEMINI_MODEL`) | Free AI Studio key; supports a JSON response schema |
@@ -38,7 +38,7 @@ External: Gemini API (optional), Tesseract (optional, in Docker image)
 Verified facts (Nov-Dec 2026 search): Antigravity and Freebuff both read a root `AGENTS.md`; Render free web services sleep after 15 minutes idle and have an ephemeral filesystem; `google-genai` is the current Gemini SDK and AI Studio gives free keys. **UNVERIFIED (agent must check and record in progress.md):** exact package versions, current Gemini free-tier limits and model names, @fontsource package names, openapi-typescript usage, Freebuff native Windows support.
 
 ## 3. Decisions and deviations
-Summary only; full log in docs/decisions.md (DEC-01 to DEC-08).
+Summary only; full log in docs/decisions.md (DEC-01 to DEC-09).
 | ID | Stage 1 deck said | We do | Why |
 |---|---|---|---|
 | DEC-01 | Streamlit dashboard | React + FastAPI | Distinct design and a real web app; judges compare UIs |
@@ -126,6 +126,15 @@ class EligibilityResult(BaseModel):
     days_in_custody: int; days_overdue: int | None        # negative = days still to go
     reasons: list[Reason]; legal_notes: list[str]; working: list[WorkingStep]
     engine_version: str; as_of_date: date
+class CaseRecord(BaseModel):
+    id: str; case_id: str; accused_alias: str; court: str | None = None; fir_number: str | None = None
+    sections: list[SectionRef]; detention_start_date: date
+    first_time_offender: bool | None = None; delay_by_accused_days: int = 0
+    other_cases_pending: bool | None = None; is_demo: bool = False
+    source_document_id: str | None = None; reviewed: bool = False
+    created_at: datetime; updated_at: datetime
+class CaseView(BaseModel):
+    case: CaseRecord; result: EligibilityResult
 class EvidenceSpan(BaseModel):  start: int;  end: int;  text: str
 class ExtractedField(BaseModel):
     value: Any | None; confidence: float            # 0.0 to 1.0
