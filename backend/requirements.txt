@@ -1,0 +1,7 @@
+fastapi
+httpx
+pydantic
+pytesseract
+pytest
+ruff
+uvicorn
