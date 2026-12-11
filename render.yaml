@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: mukti-undertrial-radar
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: REQUIRE_VERIFIED_SECTIONS
+        value: "true"
+      - key: AI_EXTRACTION_ENABLED
+        value: "true"
+      - key: OCR_BACKEND
+        value: auto
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ACCESS_PASSCODE
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "10"

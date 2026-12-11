@@ -6,12 +6,14 @@ import hmac
 import logging
 import time
 import uuid
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.responses import Response
@@ -190,6 +192,30 @@ def _register_exception_handlers(application: FastAPI, logger: logging.Logger) -
         )
 
 
+def _mount_frontend_spa(application: FastAPI) -> None:
+    """Serve built frontend/dist assets and SPA fallback when present."""
+    dist_dir = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    index_file = dist_dir / "index.html"
+    if not dist_dir.is_dir() or not index_file.is_file():
+        return
+
+    assets_dir = dist_dir / "assets"
+    if assets_dir.is_dir():
+        application.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
+
+    resolved_dist = dist_dir.resolve()
+
+    @application.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str) -> FileResponse:
+        if full_path == "api" or full_path.startswith("api/"):
+            raise StarletteHTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
+        if full_path:
+            candidate = (resolved_dist / full_path).resolve()
+            if candidate.is_relative_to(resolved_dist) and candidate.is_file():
+                return FileResponse(candidate)
+        return FileResponse(index_file)
+
+
 def create_app() -> FastAPI:
     """Construct and configure the FastAPI application."""
     settings = get_settings()
@@ -211,6 +237,7 @@ def create_app() -> FastAPI:
     _register_security_middleware(application, logger)
     _register_exception_handlers(application, logger)
     application.include_router(health_router)
+    _mount_frontend_spa(application)
     return application
 
 
