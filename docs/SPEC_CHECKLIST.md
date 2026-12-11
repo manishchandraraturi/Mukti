@@ -38,8 +38,8 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | ADD-05 | Human-in-the-loop extraction: editable fields with evidence highlights and per-field confidence. | P7 | NOT STARTED | - |
 | ADD-06 | Offence-section law table in git with source URL and verified flag; release check fails if an evaluation order uses an unverified section. | P3 | NOT STARTED | - |
 | ADD-07 | Labelled demo mode with seeded fictional cases and a visible banner. | P2 | NOT STARTED | - |
-| ADD-08 | Truthful health endpoint and footer chips: engine, AI and OCR each show ok or not_configured. | P0 | NOT STARTED | - |
-| ADD-09 | CI on every PR: backend tests, lint, frontend build/tests, contract check, doc-pack verify, secret scan. | P0 | NOT STARTED | - |
+| ADD-08 | Truthful health endpoint and footer chips: engine, AI and OCR each show ok or not_configured. | P0 | DONE | `backend/app/api/routes_health.py:114-123`, `backend/tests/health/test_health.py`, `frontend/src/app/HealthFooter.tsx:39-53`, `frontend/src/app/AppShell.test.tsx:32-76`, `evidence/P1/queue-1280.png` |
+| ADD-09 | CI on every PR: backend tests, lint, frontend build/tests, contract check, doc-pack verify, secret scan. | P0 | DONE | `.github/workflows/ci.yml:1-97`, `backend/tests/health/test_health.py`, `frontend/src/app/App.test.tsx:1-51` |
 | ADD-10 | Method & Evidence page: law as implemented, limits, live evaluation results. | P7 | NOT STARTED | - |
 | ADD-11 | Immutable audit log of every calculation (inputs, outputs, engine version, as-of date). | P2 | NOT STARTED | - |
 | ADD-12 | Offline fallback: regex extraction works with no AI key and no network. | P4 | NOT STARTED | - |
@@ -49,15 +49,15 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | ADD-16 | Untrusted-text safety: strict JSON schema for AI output, escaped PDF text, upload type and size limits. | P5 | NOT STARTED | - |
 | ADD-17 | Accessibility pass: keyboard, contrast, aria-live progress. | P10 | NOT STARTED | - |
 | ADD-18 | End-to-end browser test of the whole demo path. | P10 | NOT STARTED | - |
-| DSN-01 | Design tokens as CSS variables; components use tokens only (no hex in components). | P1 | NOT STARTED | - |
-| DSN-02 | Typography as specified: Source Serif 4, IBM Plex Sans, IBM Plex Mono. | P1 | NOT STARTED | - |
-| DSN-03 | App shell: top bar, nav, content width, footer health chips, decision-support banner. | P1 | NOT STARTED | - |
-| DSN-04 | Status pill shows icon + label, never colour alone. | P1 | NOT STARTED | - |
-| DSN-05 | Every component has hover, focus-visible, loading, empty, error, disabled states; no dead buttons. | P1 | NOT STARTED | - |
+| DSN-01 | Design tokens as CSS variables; components use tokens only (no hex in components). | P1 | DONE | `frontend/src/styles/tokens.css:1-58`, `frontend/tailwind.config.ts:1-85`, `frontend/src/components/*.tsx` |
+| DSN-02 | Typography as specified: Source Serif 4, IBM Plex Sans, IBM Plex Mono. | P1 | DONE | `frontend/src/main.tsx:1-5`, `frontend/package.json` |
+| DSN-03 | App shell: top bar, nav, content width, footer health chips, decision-support banner. | P1 | DONE | `frontend/src/app/AppShell.tsx:1-50`, `frontend/src/app/TopBar.tsx:1-97`, `frontend/src/app/HealthFooter.tsx:1-54`, `evidence/P1/queue-1280.png`, `evidence/P1/queue-360.png` |
+| DSN-04 | Status pill shows icon + label, never colour alone. | P1 | DONE | `frontend/src/components/StatusPill.tsx:1-60`, `frontend/src/components/Components.test.tsx` |
+| DSN-05 | Every component has hover, focus-visible, loading, empty, error, disabled states; no dead buttons. | P1 | DONE | `frontend/src/app/DevComponentsPage.tsx:1-162`, `frontend/src/components/Components.test.tsx` |
 | DSN-06 | Responsive at 360, 768 and 1280 px. | P7 | NOT STARTED | - |
-| DSN-07 | Distinct identity: paper, ink and saffron; no default UI-kit look; no purple gradients. | P1 | NOT STARTED | - |
-| DSN-08 | Barred-window doodle used in empty states. | P1 | NOT STARTED | - |
-| DSN-09 | Motion rules and reduced-motion support. | P1 | NOT STARTED | - |
+| DSN-07 | Distinct identity: paper, ink and saffron; no default UI-kit look; no purple gradients. | P1 | DONE | `frontend/src/styles/tokens.css:1-58`, `frontend/tailwind.config.ts:1-85` |
+| DSN-08 | Barred-window doodle used in empty states. | P1 | DONE | `frontend/src/assets/doodle-window.svg`, `frontend/src/features/queue/QueuePage.tsx:18-24`, `frontend/src/features/case/CaseDetailPage.tsx:20-26`, `frontend/src/features/method/MethodPage.tsx:20-26`, `frontend/src/app/NotFoundPage.tsx:16-22`, `evidence/P1/404-1280.png` |
+| DSN-09 | Motion rules and reduced-motion support. | P1 | DONE | `frontend/src/styles/index.css:49-65`, `frontend/src/components/Components.test.tsx` |
 | DEL-01 | README with install, run, test and deploy steps. | P12 | NOT STARTED | - |
 | DEL-02 | docs/system-design.md completed. | P12 | NOT STARTED | - |
 | DEL-03 | docs/demo-script.md timed to the video. | P12 | NOT STARTED | - |
