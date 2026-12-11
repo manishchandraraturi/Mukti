@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
 from app.extraction.file_detect import detect_file_type, validate_size
+from app.extraction.llm_extract import llm_extract
+from app.extraction.merge import merge_extractions
 from app.extraction.ocr import ocr_to_text
 from app.extraction.pdf_text import extract_pdf_text
 from app.extraction.regex_extract import ExtractedField, regex_extract
@@ -61,11 +63,25 @@ def _extract_text_from_input(
     return ocr_res.text, {"backend": ocr_res.backend, "status": "ok"}
 
 
-def _resolve_ai_status(settings: Settings) -> dict[str, Any]:
-    """Return truthful AI extraction status for the offline P4-b pipeline."""
+def _apply_ai_extraction(
+    text: str,
+    fields: dict[str, ExtractedField],
+    warnings: list[str],
+    settings: Settings,
+) -> tuple[dict[str, ExtractedField], dict[str, Any]]:
+    """Run optional Gemini extraction and merge with regex fields."""
     if not settings.ai_extraction_enabled:
-        return {"status": "disabled", "model": None}
-    return {"status": "not_configured", "model": None}
+        return fields, {"status": "disabled", "model": None}
+    if not settings.gemini_api_key or not settings.gemini_model:
+        return fields, {"status": "not_configured", "model": None}
+
+    llm_res = llm_extract(text)
+    if llm_res is None:
+        warnings.append("AI extraction failed or returned invalid schema; regex retained.")
+        return fields, {"status": "failed", "model": settings.gemini_model}
+
+    merged = merge_extractions(fields, llm_res, warnings)
+    return merged, {"status": "used", "model": settings.gemini_model}
 
 
 def extract_case(
@@ -73,7 +89,7 @@ def extract_case(
     filename: str | None = None,
     mime: str | None = None,
 ) -> ExtractionResult:
-    """Extract CaseInput fields offline from text or digital PDF bytes."""
+    """Extract CaseInput fields from text, digital PDF, scanned PDF, or image."""
     _ = (filename, mime)
     settings = get_settings()
     text, ocr_info = _extract_text_from_input(data, settings.max_upload_mb)
@@ -86,13 +102,15 @@ def extract_case(
             ExtractedField(value=None, confidence=0.0, source="missing", evidence=None),
         )
 
-    case_draft: dict[str, Any] = {key: fields[key].value for key in CASE_INPUT_KEYS}
+    warnings = list(regex_res.warnings)
+    merged_fields, ai_info = _apply_ai_extraction(text, fields, warnings, settings)
+    case_draft: dict[str, Any] = {key: merged_fields[key].value for key in CASE_INPUT_KEYS}
     return ExtractionResult(
-        fields=fields,
+        fields=merged_fields,
         case_draft=case_draft,
         text=text,
         source_document_id=None,
         ocr=ocr_info,
-        ai=_resolve_ai_status(settings),
-        warnings=regex_res.warnings,
+        ai=ai_info,
+        warnings=warnings,
     )

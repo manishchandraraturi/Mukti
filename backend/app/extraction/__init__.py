@@ -7,6 +7,13 @@ from app.extraction.errors import (
     UnsupportedFileError,
 )
 from app.extraction.file_detect import DetectedFile, detect_file_type, validate_size
+from app.extraction.llm_extract import (
+    LlmExtraction,
+    LlmSectionRef,
+    clear_llm_cache,
+    llm_extract,
+)
+from app.extraction.merge import merge_extractions
 from app.extraction.ocr import OcrResult, ocr_to_text
 from app.extraction.pdf_text import PdfTextResult, extract_pdf_text
 from app.extraction.pipeline import ExtractionResult, extract_case
@@ -26,14 +33,19 @@ __all__ = [
     "ExtractionError",
     "ExtractionResult",
     "FileTooLargeError",
+    "LlmExtraction",
+    "LlmSectionRef",
     "OcrNotConfiguredError",
     "OcrResult",
     "PdfTextResult",
     "RegexExtractionResult",
     "UnsupportedFileError",
+    "clear_llm_cache",
     "detect_file_type",
     "extract_case",
     "extract_pdf_text",
+    "llm_extract",
+    "merge_extractions",
     "ocr_to_text",
     "regex_extract",
     "validate_size",
