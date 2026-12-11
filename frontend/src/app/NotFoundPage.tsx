@@ -1,17 +1,25 @@
 import type { JSX } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
+import { EmptyState } from "../components/EmptyState";
 
 export function NotFoundPage(): JSX.Element {
+  const navigate = useNavigate();
+
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <h1 className="text-2xl font-semibold">Page Not Found</h1>
-      <p className="mt-2 text-sm text-stone-700">
-        The requested route does not exist.{" "}
-        <Link className="underline" to="/">
-          Return to Review Queue
-        </Link>
-        .
-      </p>
-    </main>
+    <section className="flex flex-col gap-6">
+      <div>
+        <h1 className="font-display text-[30px] font-semibold leading-[38px] text-ink-900">
+          Page Not Found
+        </h1>
+      </div>
+
+      <EmptyState
+        title="Page not found"
+        description="The requested route does not exist in Mukti."
+        actionLabel="Return to Review Queue"
+        onAction={() => navigate("/")}
+      />
+    </section>
   );
 }

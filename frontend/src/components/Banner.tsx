@@ -24,7 +24,7 @@ export function Banner({
     <div
       role="region"
       aria-label="Decision-support notice"
-      className="flex min-h-[40px] items-center justify-between gap-3 border-b border-border bg-saffron-100 px-6 py-2 text-ink-900"
+      className="flex min-h-[40px] items-center justify-between gap-3 border-b border-border bg-saffron-100 px-4 py-2 text-ink-900 md:px-6"
     >
       <div className="flex items-center gap-2 text-[13px] font-semibold">
         <Info size={16} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
