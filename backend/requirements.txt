@@ -1,6 +1,7 @@
 fastapi
 httpx
 pydantic
+pypdf
 pytesseract
 pytest
 ruff
