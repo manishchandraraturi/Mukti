@@ -1,0 +1,96 @@
+"""Offline court-order extraction pipeline."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from pydantic import BaseModel, Field
+
+from app.config import Settings, get_settings
+from app.extraction.errors import OcrNotConfiguredError
+from app.extraction.file_detect import detect_file_type, validate_size
+from app.extraction.pdf_text import extract_pdf_text
+from app.extraction.regex_extract import ExtractedField, regex_extract
+
+CASE_INPUT_KEYS: tuple[str, ...] = (
+    "case_id",
+    "accused_alias",
+    "court",
+    "fir_number",
+    "sections",
+    "detention_start_date",
+    "first_time_offender",
+    "delay_by_accused_days",
+    "other_cases_pending",
+)
+
+
+class ExtractionResult(BaseModel):
+    """Structured extraction output matching docs/architecture.md section 6."""
+
+    fields: dict[str, ExtractedField]
+    case_draft: dict[str, Any]
+    text: str
+    source_document_id: str | None = None
+    ocr: dict[str, Any]
+    ai: dict[str, Any]
+    warnings: list[str] = Field(default_factory=list)
+
+
+def _extract_text_from_input(
+    data: bytes | str,
+    max_upload_mb: int,
+) -> tuple[str, dict[str, Any]]:
+    """Validate size/magic bytes and return extracted text plus OCR metadata."""
+    if isinstance(data, str):
+        validate_size(len(data.encode("utf-8")), max_upload_mb)
+        return data, {"backend": None, "status": "not_needed"}
+
+    validate_size(len(data), max_upload_mb)
+    detected = detect_file_type(data)
+    if detected.kind == "txt":
+        return data.decode("utf-8"), {"backend": None, "status": "not_needed"}
+    if detected.kind == "pdf":
+        pdf_res = extract_pdf_text(data)
+        if pdf_res.needs_ocr:
+            raise OcrNotConfiguredError("Scanned PDF requires OCR, which is not configured.")
+        return pdf_res.text, {"backend": "pypdf", "status": "ok"}
+
+    raise OcrNotConfiguredError("Image input requires OCR, which is not configured.")
+
+
+def _resolve_ai_status(settings: Settings) -> dict[str, Any]:
+    """Return truthful AI extraction status for the offline P4-b pipeline."""
+    if not settings.ai_extraction_enabled:
+        return {"status": "disabled", "model": None}
+    return {"status": "not_configured", "model": None}
+
+
+def extract_case(
+    data: bytes | str,
+    filename: str | None = None,
+    mime: str | None = None,
+) -> ExtractionResult:
+    """Extract CaseInput fields offline from text or digital PDF bytes."""
+    _ = (filename, mime)
+    settings = get_settings()
+    text, ocr_info = _extract_text_from_input(data, settings.max_upload_mb)
+    regex_res = regex_extract(text)
+
+    fields: dict[str, ExtractedField] = {}
+    for key in CASE_INPUT_KEYS:
+        fields[key] = regex_res.fields.get(
+            key,
+            ExtractedField(value=None, confidence=0.0, source="missing", evidence=None),
+        )
+
+    case_draft: dict[str, Any] = {key: fields[key].value for key in CASE_INPUT_KEYS}
+    return ExtractionResult(
+        fields=fields,
+        case_draft=case_draft,
+        text=text,
+        source_document_id=None,
+        ocr=ocr_info,
+        ai=_resolve_ai_status(settings),
+        warnings=regex_res.warnings,
+    )
