@@ -1,0 +1,53 @@
+import { useEffect, useState, type JSX, type ReactNode } from "react";
+
+import { Banner } from "../components/Banner";
+import { fetchHealth, type HealthResponse } from "../lib/api/health";
+import { HealthFooter } from "./HealthFooter";
+import { TopBar } from "./TopBar";
+
+const BANNER_STORAGE_KEY = "mukti.banner.dismissed";
+
+export interface AppShellProps {
+  children: ReactNode;
+}
+
+function readBannerDismissed(): boolean {
+  try {
+    return window.sessionStorage.getItem(BANNER_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function AppShell({ children }: AppShellProps): JSX.Element {
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [bannerDismissed, setBannerDismissed] = useState<boolean>(() => readBannerDismissed());
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchHealth(controller.signal).then((result) => {
+      if (!controller.signal.aborted) {
+        setHealth(result);
+      }
+    });
+    return () => controller.abort();
+  }, []);
+
+  function handleDismissBanner(): void {
+    setBannerDismissed(true);
+    try {
+      window.sessionStorage.setItem(BANNER_STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage failures in restricted browser contexts.
+    }
+  }
+
+  return (
+    <div className="flex min-h-screen flex-col bg-paper text-ink-900">
+      <TopBar demoMode={health?.demo_mode ?? false} />
+      {!bannerDismissed ? <Banner onDismiss={handleDismissBanner} /> : null}
+      <main className="mx-auto w-full max-w-content flex-1 px-4 py-6 md:px-6">{children}</main>
+      <HealthFooter health={health} />
+    </div>
+  );
+}
