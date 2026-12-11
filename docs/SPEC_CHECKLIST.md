@@ -46,7 +46,7 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | ADD-13 | Application draft follows Section 479(3): the Jail Superintendent applies to the court; PDF is marked DRAFT. | P6 | NOT STARTED | - |
 | ADD-14 | Maximum-term warning when custody exceeds the maximum term (third proviso). | P3 | NOT STARTED | - |
 | ADD-15 | API contract is the single source: OpenAPI exported and committed; frontend types generated from it. | P6 | NOT STARTED | - |
-| ADD-16 | Untrusted-text safety: strict JSON schema for AI output, escaped PDF text, upload type and size limits. | P5 | NOT STARTED | - |
+| ADD-16 | Untrusted-text safety: strict JSON schema for AI output, escaped PDF text, upload type and size limits. | P5 | DONE | `backend/app/extraction/llm_extract.py:29-48`, `backend/app/extraction/file_detect.py:22-54`, `backend/tests/extraction/test_llm_extract.py`, `backend/tests/extraction/test_pipeline.py` |
 | ADD-17 | Accessibility pass: keyboard, contrast, aria-live progress. | P10 | NOT STARTED | - |
 | ADD-18 | End-to-end browser test of the whole demo path. | P10 | NOT STARTED | - |
 | DSN-01 | Design tokens as CSS variables; components use tokens only (no hex in components). | P1 | DONE | `frontend/src/styles/tokens.css:1-58`, `frontend/tailwind.config.ts:1-85`, `frontend/src/components/*.tsx` |
