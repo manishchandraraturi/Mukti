@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from app.extraction.llm_extract import LlmExtraction
-from app.extraction.regex_extract import ExtractedField
+from app.schemas import ExtractedField
 
 STRING_FIELDS: tuple[str, ...] = ("case_id", "accused_alias", "court", "fir_number")
 BOOL_FIELDS: tuple[str, ...] = ("first_time_offender", "other_cases_pending")

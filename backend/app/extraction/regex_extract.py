@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import re
-from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
 from app.extraction.regex_dates import extract_detention_start_date
 from app.extraction.regex_sections import extract_sections
+from app.schemas import EvidenceSpan, ExtractedField
 
 MAX_TEXT_CHARS = 200_000
 
@@ -60,23 +60,6 @@ DELAY_RE = re.compile(
     r"delay\s+attributable\s+to\s+the\s+accused\s*[:\-]?\s*(\d+)\s+days)\b",
     re.IGNORECASE,
 )
-
-
-class EvidenceSpan(BaseModel):
-    """Exact character span in source text supporting an extracted value."""
-
-    start: int
-    end: int
-    text: str
-
-
-class ExtractedField(BaseModel):
-    """Extracted CaseInput field with confidence, provenance, and evidence."""
-
-    value: Any | None
-    confidence: float
-    source: Literal["regex", "llm", "merged", "default", "missing"]
-    evidence: EvidenceSpan | None = None
 
 
 class RegexExtractionResult(BaseModel):

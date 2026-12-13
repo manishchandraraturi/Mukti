@@ -4,15 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import BaseModel, Field
-
 from app.config import Settings, get_settings
 from app.extraction.file_detect import detect_file_type, validate_size
 from app.extraction.llm_extract import llm_extract
 from app.extraction.merge import merge_extractions
 from app.extraction.ocr import ocr_to_text
 from app.extraction.pdf_text import extract_pdf_text
-from app.extraction.regex_extract import ExtractedField, regex_extract
+from app.extraction.regex_extract import regex_extract
+from app.schemas import ExtractedField, ExtractionResult
 
 CASE_INPUT_KEYS: tuple[str, ...] = (
     "case_id",
@@ -25,18 +24,6 @@ CASE_INPUT_KEYS: tuple[str, ...] = (
     "delay_by_accused_days",
     "other_cases_pending",
 )
-
-
-class ExtractionResult(BaseModel):
-    """Structured extraction output matching docs/architecture.md section 6."""
-
-    fields: dict[str, ExtractedField]
-    case_draft: dict[str, Any]
-    text: str
-    source_document_id: str | None = None
-    ocr: dict[str, Any]
-    ai: dict[str, Any]
-    warnings: list[str] = Field(default_factory=list)
 
 
 def _extract_text_from_input(
