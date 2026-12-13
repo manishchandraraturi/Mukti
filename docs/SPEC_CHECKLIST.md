@@ -41,7 +41,7 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | ADD-08 | Truthful health endpoint and footer chips: engine, AI and OCR each show ok or not_configured. | P0 | DONE | `backend/app/api/routes_health.py:114-123`, `backend/tests/health/test_health.py`, `frontend/src/app/HealthFooter.tsx:39-53`, `frontend/src/app/AppShell.test.tsx:32-76`, `evidence/P1/queue-1280.png` |
 | ADD-09 | CI on every PR: backend tests, lint, frontend build/tests, contract check, doc-pack verify, secret scan. | P0 | DONE | `.github/workflows/ci.yml:1-97`, `backend/tests/health/test_health.py`, `frontend/src/app/App.test.tsx:1-51` |
 | ADD-10 | Method & Evidence page: law as implemented, limits, live evaluation results. | P7 | NOT STARTED | - |
-| ADD-11 | Immutable audit log of every calculation (inputs, outputs, engine version, as-of date). | P2 | NOT STARTED | - |
+| ADD-11 | Immutable audit log of every calculation (inputs, outputs, engine version, as-of date). | P2 | DONE | `backend/app/db/models.py`, `backend/app/db/session.py`, `backend/tests/db/test_models.py` (`test_audit_log_update_aborts`, `test_audit_log_delete_aborts`) |
 | ADD-12 | Offline fallback: regex extraction works with no AI key and no network. | P4 | DONE | `backend/app/extraction/pipeline.py:60-64`, `backend/tests/extraction/test_pipeline.py:68-87` |
 | ADD-13 | Application draft follows Section 479(3): the Jail Superintendent applies to the court; PDF is marked DRAFT. | P6 | NOT STARTED | - |
 | ADD-14 | Maximum-term warning when custody exceeds the maximum term (third proviso). | P3 | NOT STARTED | - |
