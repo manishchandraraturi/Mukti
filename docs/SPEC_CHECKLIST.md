@@ -24,7 +24,7 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | SRC-17 | SciX form filled: idea title, response text, video link (required), up to 1 file. | P12 | NOT STARTED | - |
 | SRC-20 | Read a court order from a scanned image, PDF or typed text (English and Hindi) using OCR. | P5 | DONE | `backend/app/extraction/ocr.py:93-120`, `backend/app/extraction/pipeline.py:42-59`, `backend/tests/extraction/test_ocr.py` |
 | SRC-21 | Extract offence sections, key dates and past-case information from the order (NLP). | P4 | DONE | `backend/app/extraction/regex_extract.py:132-194`, `backend/app/extraction/pipeline.py:67-93`, `backend/tests/extraction/test_regex_extract.py`, `backend/tests/extraction/test_pipeline.py` |
-| SRC-22 | Calculate the BNSS Section 479 date: one-half, or one-third for first-time offenders; exclude death/life offences; exclude delay caused by the accused. | P3 | NOT STARTED | - |
+| SRC-22 | Calculate the BNSS Section 479 date: one-half, or one-third for first-time offenders; exclude death/life offences; exclude delay caused by the accused. | P3 | DONE | `backend/app/engine/rules.py:43-100`, `backend/tests/engine/test_core.py` |
 | SRC-23 | Dashboard ranks cases by days overdue. | P7 | NOT STARTED | - |
 | SRC-24 | Draft bail application PDF in one click. | P6 | NOT STARTED | - |
 | SRC-25 | A human always decides: Mukti shows its working for every date and never auto-files anything. | P7 | NOT STARTED | - |
@@ -32,7 +32,7 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | SRC-27 | Law rules checked by a law student before the demo. | P3 | NOT STARTED | - |
 | SRC-28 | Built with free/open-source tools; rough cost Rs 0 to 1,500. | P11 | NOT STARTED | - |
 | ADD-01 | Detention timeline visual: start, one-third, one-half, maximum term, today marker, delay segment. | P7 | NOT STARTED | - |
-| ADD-02 | NEEDS_REVIEW status for contested or unknown situations (multiple offences or cases under 479(2), unknown first-time flag, unknown other cases, unknown or unverified section) with provisional dates; never silently decided. | P3 | NOT STARTED | - |
+| ADD-02 | NEEDS_REVIEW status for contested or unknown situations (multiple offences or cases under 479(2), unknown first-time flag, unknown other cases, unknown or unverified section) with provisional dates; never silently decided. | P3 | IN PROGRESS | `backend/app/engine/rules.py` (core reason codes implemented; dedicated `test_review.py` pending P3-c) |
 | ADD-03 | Evaluation harness: field-level and end-to-end accuracy, split by order type, ablation (regex-only vs AI-assisted), timing, failure list. | P8 | NOT STARTED | - |
 | ADD-04 | Reproducible Kaggle notebook and public synthetic dataset for the evaluation results. | P8 | NOT STARTED | - |
 | ADD-05 | Human-in-the-loop extraction: editable fields with evidence highlights and per-field confidence. | P7 | NOT STARTED | - |
@@ -44,7 +44,7 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | ADD-11 | Immutable audit log of every calculation (inputs, outputs, engine version, as-of date). | P2 | DONE | `backend/app/db/models.py`, `backend/app/db/session.py`, `backend/tests/db/test_models.py` (`test_audit_log_update_aborts`, `test_audit_log_delete_aborts`) |
 | ADD-12 | Offline fallback: regex extraction works with no AI key and no network. | P4 | DONE | `backend/app/extraction/pipeline.py:60-64`, `backend/tests/extraction/test_pipeline.py:68-87` |
 | ADD-13 | Application draft follows Section 479(3): the Jail Superintendent applies to the court; PDF is marked DRAFT. | P6 | NOT STARTED | - |
-| ADD-14 | Maximum-term warning when custody exceeds the maximum term (third proviso). | P3 | NOT STARTED | - |
+| ADD-14 | Maximum-term warning when custody exceeds the maximum term (third proviso). | P3 | IN PROGRESS | `backend/app/engine/rules.py:212-223` (core warning implemented; dedicated `test_review.py` pending P3-c) |
 | ADD-15 | API contract is the single source: OpenAPI exported and committed; frontend types generated from it. | P6 | NOT STARTED | - |
 | ADD-16 | Untrusted-text safety: strict JSON schema for AI output, escaped PDF text, upload type and size limits. | P5 | DONE | `backend/app/extraction/llm_extract.py:29-48`, `backend/app/extraction/file_detect.py:22-54`, `backend/tests/extraction/test_llm_extract.py`, `backend/tests/extraction/test_pipeline.py` |
 | ADD-17 | Accessibility pass: keyboard, contrast, aria-live progress. | P10 | NOT STARTED | - |
