@@ -4,9 +4,11 @@ httpx
 pydantic
 pypdf
 pypdfium2
+python-multipart
 pytesseract
 pytest
 ruff
+slowapi
 sqlmodel
 tzdata
 uvicorn
