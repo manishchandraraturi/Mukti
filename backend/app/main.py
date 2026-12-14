@@ -14,12 +14,18 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.responses import Response
 
+from app.api.routes_analyze import limiter
+from app.api.routes_analyze import router as analyze_router
 from app.api.routes_health import router as health_router
 from app.config import ENGINE_VERSION, get_settings
+from app.engine.sections import SectionNotFound
+from app.extraction.errors import ExtractionError
 
 CSP_HEADER_VALUE = (
     "default-src 'self'; "
@@ -152,23 +158,76 @@ def _register_security_middleware(application: FastAPI, logger: logging.Logger) 
         return response
 
 
-def _register_exception_handlers(application: FastAPI, logger: logging.Logger) -> None:
-    """Register centralized exception handlers for canonical API error envelopes."""
+def _is_future_start_date_errors(errors: list[Any]) -> bool:
+    """Return True if validation errors indicate a future detention_start_date."""
+    for err in errors:
+        if not isinstance(err, dict):
+            continue
+        loc = err.get("loc", ())
+        msg = str(err.get("msg", "")).lower()
+        if "detention_start_date" in loc and "future" in msg:
+            return True
+    return False
+
+
+def _register_domain_exception_handlers(application: FastAPI) -> None:
+    """Register domain, rate-limit, and schema validation exception handlers."""
 
     @application.exception_handler(AppError)
     async def handle_app_error(_request: Request, exc: AppError) -> JSONResponse:
         return _error_response(exc.status_code, exc.code, exc.message, exc.details)
 
-    @application.exception_handler(RequestValidationError)
-    async def handle_validation_error(
-        _request: Request,
-        exc: RequestValidationError,
-    ) -> JSONResponse:
+    @application.exception_handler(ExtractionError)
+    async def handle_extraction_error(_request: Request, exc: ExtractionError) -> JSONResponse:
+        return _error_response(exc.status_code, exc.code, exc.message)
+
+    @application.exception_handler(SectionNotFound)
+    async def handle_section_not_found(_request: Request, exc: SectionNotFound) -> JSONResponse:
         return _error_response(
             status.HTTP_422_UNPROCESSABLE_ENTITY,
             "VALIDATION_ERROR",
+            str(exc),
+        )
+
+    @application.exception_handler(RateLimitExceeded)
+    async def handle_rate_limit(_request: Request, _exc: RateLimitExceeded) -> JSONResponse:
+        return _error_response(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "RATE_LIMITED",
+            "Rate limit exceeded. Please try again later.",
+        )
+
+
+def _register_exception_handlers(application: FastAPI, logger: logging.Logger) -> None:
+    """Register centralized exception handlers for canonical API error envelopes."""
+    _register_domain_exception_handlers(application)
+
+    @application.exception_handler(RequestValidationError)
+    async def handle_request_validation(
+        _request: Request,
+        exc: RequestValidationError,
+    ) -> JSONResponse:
+        errors = list(exc.errors())
+        code = "FUTURE_START_DATE" if _is_future_start_date_errors(errors) else "VALIDATION_ERROR"
+        return _error_response(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            code,
             "Request validation failed.",
-            {"errors": exc.errors()},
+            {"errors": errors},
+        )
+
+    @application.exception_handler(ValidationError)
+    async def handle_pydantic_validation(
+        _request: Request,
+        exc: ValidationError,
+    ) -> JSONResponse:
+        errors = list(exc.errors())
+        code = "FUTURE_START_DATE" if _is_future_start_date_errors(errors) else "VALIDATION_ERROR"
+        return _error_response(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            code,
+            "Request validation failed.",
+            {"errors": errors},
         )
 
     @application.exception_handler(StarletteHTTPException)
@@ -176,10 +235,19 @@ def _register_exception_handlers(application: FastAPI, logger: logging.Logger) -
         _request: Request,
         exc: StarletteHTTPException,
     ) -> JSONResponse:
+        detail_str = str(exc.detail)
+        if exc.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY and detail_str.startswith(
+            "FUTURE_START_DATE:",
+        ):
+            return _error_response(
+                exc.status_code,
+                "FUTURE_START_DATE",
+                detail_str.removeprefix("FUTURE_START_DATE:").strip(),
+            )
         return _error_response(
             exc.status_code,
             _http_status_to_code(exc.status_code),
-            str(exc.detail),
+            detail_str,
         )
 
     @application.exception_handler(Exception)
@@ -227,6 +295,8 @@ def create_app() -> FastAPI:
         version=ENGINE_VERSION,
         description="Decision-support API for BNSS Section 479 undertrial review.",
     )
+    application.state.limiter = limiter
+    application.add_middleware(SlowAPIMiddleware)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -237,6 +307,7 @@ def create_app() -> FastAPI:
     _register_security_middleware(application, logger)
     _register_exception_handlers(application, logger)
     application.include_router(health_router)
+    application.include_router(analyze_router)
     _mount_frontend_spa(application)
     return application
 
