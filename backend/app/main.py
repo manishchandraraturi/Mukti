@@ -6,6 +6,8 @@ import hmac
 import logging
 import time
 import uuid
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ValidationError
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
+from sqlmodel import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.responses import Response
 
@@ -24,6 +27,8 @@ from app.api.routes_analyze import limiter
 from app.api.routes_analyze import router as analyze_router
 from app.api.routes_health import router as health_router
 from app.config import ENGINE_VERSION, get_settings
+from app.db.seed import load_seed
+from app.db.session import dispose_engine, get_engine
 from app.engine.sections import SectionNotFound
 from app.extraction.errors import ExtractionError
 
@@ -284,6 +289,15 @@ def _mount_frontend_spa(application: FastAPI) -> None:
         return FileResponse(index_file)
 
 
+@asynccontextmanager
+async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
+    """Initialize database schema and seed demo cases idempotently on startup."""
+    with Session(get_engine()) as session:
+        load_seed(session)
+    yield
+    dispose_engine()
+
+
 def create_app() -> FastAPI:
     """Construct and configure the FastAPI application."""
     settings = get_settings()
@@ -294,6 +308,7 @@ def create_app() -> FastAPI:
         title="Mukti API",
         version=ENGINE_VERSION,
         description="Decision-support API for BNSS Section 479 undertrial review.",
+        lifespan=lifespan,
     )
     application.state.limiter = limiter
     application.add_middleware(SlowAPIMiddleware)
