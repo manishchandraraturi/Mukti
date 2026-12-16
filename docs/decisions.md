@@ -14,6 +14,8 @@ Owner: Manish. Add a row for every new library, stack change or product decision
 | DEC-09 | 2026-12-11 | Add slowapi for FastAPI rate limiting | Protect public endpoints (especially /api/analyze) from abuse on free-tier hosting | docs/architecture.md section 2, docs/security.md |
 | DEC-10 | 2026-12-11 | Add pypdfium2 to render scanned PDF pages for Tesseract OCR | Pure Python wheel with no external poppler binary dependency on Windows or Linux Docker | docs/architecture.md section 7, docs/deployment.md |
 | DEC-11 | 2026-12-13 | SQLModel 0.0.50 added to backend/requirements.txt | Selected in docs/architecture.md section 2 as the SQLite ORM + Pydantic boundary layer for cases, source_documents, and audit_log | docs/architecture.md section 2 & PR #8 |
+| DEC-12 | 2026-12-14 | tzdata added to backend/requirements.txt | Required by Python ZoneInfo("Asia/Kolkata") on Windows hosts for IST date calculations | docs/architecture.md section 8 & PR #11 |
+| DEC-13 | 2026-12-14 | python-multipart added to backend/requirements.txt | Required by FastAPI/Starlette for multipart/form-data file uploads on POST /api/analyze | docs/api.md section 4 & P6-b |
 
 ## What changed since the idea submission (copy into the Stage 2 document)
 - Streamlit dashboard became a React web app (DEC-01).

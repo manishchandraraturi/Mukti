@@ -15,10 +15,10 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | P0 | DONE | P0-a, P0-b, P0-c DONE; P0-d PARTIAL (backend health test waits on P0-b merge) |
 | P1 | DONE | P1-a, P1-b DONE (Ledger tokens, base components, AppShell, health chips) |
 | P2 | IN PROGRESS | P2-a DONE (canonical schemas, SQLModel DB tables, immutable audit triggers); P2-b seed_cases.json pending |
-| P3 | NOT STARTED | |
+| P3 | IN PROGRESS | P3-a, P3-b DONE (`sections.json`, `sections.py`, `calculate_eligibility` core); P3-c/P3-d remaining |
 | P4 | DONE | P4-a, P4-b DONE (regex extractors with spans, magic bytes, pypdf, offline pipeline) |
 | P5 | DONE | P5-a, P5-b DONE (Tesseract + Gemini OCR, strict-schema LLM extraction, merge rules, SHA-256 cache) |
-| P6 | NOT STARTED | |
+| P6 | IN PROGRESS | P6-b DONE (`POST /api/analyze`, `POST /api/calculate`, `slowapi` rate limiting, error mapping) |
 | P7 | NOT STARTED | |
 | P8 | NOT STARTED | |
 | P9 | NOT STARTED | |
@@ -54,9 +54,12 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | Starlette | 1.10.0 |
 | Pytest | 9.2.0 |
 | Ruff | 0.17.7 |
+| slowapi | 0.1.10 |
+| tzdata | 2026.6 |
 | pytesseract | 0.3.13 |
 | pypdf | 7.3.1 |
 | pypdfium2 | 5.15.2 |
+| python-multipart | 0.0.34 |
 | google-genai | 3.9.0 |
 | React | 19.3.1 |
 | React Router DOM | 7.18.7 |
@@ -70,7 +73,7 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | @fontsource/ibm-plex-mono | 5.3.2 |
 
 ## Important decisions
-See docs/decisions.md (DEC-01 to DEC-11).
+See docs/decisions.md (DEC-01 to DEC-13).
 
 ## Known bugs and issues
 None yet.
@@ -82,6 +85,7 @@ Format: `YYYY-MM-DD — Pn — what changed — evidence link`.
 - 2026-12-11 — P4 — Deterministic offline regex extractors with evidence spans, magic-byte file detection, pypdf text-layer extraction, and offline extract_case pipeline — `reports/manish/P4-a.md`, `reports/manish/P4-b.md`
 - 2026-12-11 — P5 — Tesseract (`eng+hin`) + Gemini vision OCR, strict-schema Gemini `llm_extract` with SHA-256 cache, field-by-field merge, and untrusted-text safety tests — `reports/manish/P5-a.md`, `reports/manish/P5-b.md`
 - 2026-12-13 — P2-a — Canonical `schemas.py`, SQLModel DB tables + immutable `audit_log` triggers, and extraction contract sync — `reports/shreesha/P2-a.md`, `reports/manish/p2a-contract-sync.md`
+- 2026-12-14 — P3-a / P3-b & P6-b — Offence-section law table (`sections.json`), `calculate_eligibility` core, `POST /api/analyze` & `POST /api/calculate`, `slowapi` rate limiting, and centralized error mapping — `reports/shreesha/P3-a.md`, `reports/shreesha/P3-b.md`, `reports/manish/P6-b.md`
 
 ## Rule
 This file must be updated every time a slice is merged and every time a phase is completed, so the next AI session does not repeat work or get confused. If this file disagrees with the code, fix this file in the same PR.

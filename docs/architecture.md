@@ -165,7 +165,7 @@ class ExtractionResult(BaseModel):
 
 ## 8. Engine algorithm (owner Shreesha; law in docs/law-rules.md)
 Constants: `YEAR_DAYS = 365`, `MONTH_DAYS = 30`, `DUE_SOON_DAYS` from env (default 30), `ENGINE_VERSION`. Dates use the Asia/Kolkata calendar day (`tzdata` package needed on Windows).
-1. Resolve every SectionRef through `sections.lookup`. Not found: reason `SECTION_UNKNOWN`. Found but `verified = false` and `REQUIRE_VERIFIED_SECTIONS = true`: reason `SECTION_UNVERIFIED`; if false, add a working note "section not yet verified".
+1. Resolve every SectionRef through `sections.lookup`. Not found: reason `SECTION_UNKNOWN`. Found but `verified = false` and `REQUIRE_VERIFIED_SECTIONS = true`: reason `SECTION_UNVERIFIED`; if false, add a working note "Not yet verified against the official text: <section>".
 2. If any resolved section has `life_or_death_option = true`: status `NOT_ELIGIBLE`, reason `LIFE_OR_DEATH_OFFENCE`, compute `days_in_custody` only, stop.
 3. `max_days = max over sections of (years*365 + months*30 + days)`; label = the longest term.
 4. `one_third_days = ceil(max_days / 3)`, `one_half_days = ceil(max_days / 2)`.
