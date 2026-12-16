@@ -1,0 +1,152 @@
+[
+  {
+    "case_id": "DEMO-0001",
+    "accused_alias": "Accused A (fictional)",
+    "court": "District Court (fictional)",
+    "fir_number": "FIR 0001/2025 (fictional)",
+    "sections": [{ "act": "IPC", "section": "379" }],
+    "detention_start_date": "2025-01-10",
+    "first_time_offender": true,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": false,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0002",
+    "accused_alias": "Accused B (fictional)",
+    "court": "District Court (fictional)",
+    "fir_number": "FIR 0002/2025 (fictional)",
+    "sections": [{ "act": "IPC", "section": "379" }],
+    "detention_start_date": "2025-12-30",
+    "first_time_offender": true,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": false,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0003",
+    "accused_alias": "Accused C (fictional)",
+    "court": "Sessions Court (fictional)",
+    "fir_number": "FIR 0003/2025 (fictional)",
+    "sections": [{ "act": "IPC", "section": "420" }],
+    "detention_start_date": "2025-03-01",
+    "first_time_offender": false,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": false,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0004",
+    "accused_alias": "Accused D (fictional)",
+    "court": "Sessions Court (fictional)",
+    "fir_number": "FIR 0004/2025 (fictional)",
+    "sections": [{ "act": "IPC", "section": "302" }],
+    "detention_start_date": "2025-01-01",
+    "first_time_offender": false,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": false,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0005",
+    "accused_alias": "Accused E (fictional)",
+    "court": "District Court (fictional)",
+    "fir_number": "FIR 0005/2025 (fictional)",
+    "sections": [
+      { "act": "IPC", "section": "379" },
+      { "act": "IPC", "section": "504" }
+    ],
+    "detention_start_date": "2025-01-10",
+    "first_time_offender": true,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": false,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0006",
+    "accused_alias": "Accused F (fictional)",
+    "court": "District Court (fictional)",
+    "fir_number": "FIR 0006/2025 (fictional)",
+    "sections": [{ "act": "IPC", "section": "379" }],
+    "detention_start_date": "2025-02-01",
+    "first_time_offender": true,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": true,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0007",
+    "accused_alias": "Accused G (fictional)",
+    "court": "District Court (fictional)",
+    "fir_number": "FIR 0007/2025 (fictional)",
+    "sections": [{ "act": "IPC", "section": "379" }],
+    "detention_start_date": "2025-01-10",
+    "first_time_offender": null,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": false,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0008",
+    "accused_alias": "Accused H (fictional)",
+    "court": "District Court (fictional)",
+    "fir_number": "FIR 0008/2025 (fictional)",
+    "sections": [{ "act": "IPC", "section": "379" }],
+    "detention_start_date": "2025-01-10",
+    "first_time_offender": true,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": null,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0009",
+    "accused_alias": "Accused I (fictional)",
+    "court": "District Court (fictional)",
+    "fir_number": "FIR 0009/2025 (fictional)",
+    "sections": [{ "act": "IPC", "section": "999" }],
+    "detention_start_date": "2025-01-10",
+    "first_time_offender": true,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": false,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0010",
+    "accused_alias": "Accused J (fictional)",
+    "court": "District Court (fictional)",
+    "fir_number": "FIR 0010/2025 (fictional)",
+    "sections": [{ "act": "IPC", "section": "379" }],
+    "detention_start_date": "2025-01-10",
+    "first_time_offender": true,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": false,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0011",
+    "accused_alias": "Accused K (fictional)",
+    "court": "District Court (fictional)",
+    "fir_number": "FIR 0011/2026 (fictional)",
+    "sections": [{ "act": "IPC", "section": "341" }],
+    "detention_start_date": "2026-10-01",
+    "first_time_offender": false,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": false,
+    "is_demo": true
+  },
+  {
+    "case_id": "DEMO-0012",
+    "accused_alias": "Accused L (fictional)",
+    "court": "Sessions Court (fictional)",
+    "fir_number": "FIR 0012/2025 (fictional)",
+    "sections": [
+      { "act": "IPC", "section": "323" },
+      { "act": "IPC", "section": "506" }
+    ],
+    "detention_start_date": "2025-06-01",
+    "first_time_offender": null,
+    "delay_by_accused_days": 0,
+    "other_cases_pending": null,
+    "is_demo": true
+  }
+]
