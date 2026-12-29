@@ -136,10 +136,17 @@ def list_cases(session: Session) -> list[CaseRecord]:
     return [_to_record(row) for row in rows]
 
 
-def update_case_inputs(session: Session, case_id: str, case_input: CaseInput) -> CaseRecord:
+def update_case_inputs(
+    session: Session,
+    case_id: str,
+    case_input: CaseInput,
+    *,
+    reviewed: bool | None = None,
+) -> CaseRecord:
     """Replace the editable inputs of an existing case and bump updated_at.
 
-    case_id itself is the unique key and is not changed by this call.
+    case_id itself is the unique key and is not changed by this call. When
+    ``reviewed`` is given it is stored too; results are never stored.
     """
     row = _find_row(session, case_id)
     if row is None:
@@ -152,6 +159,8 @@ def update_case_inputs(session: Session, case_id: str, case_input: CaseInput) ->
     row.first_time_offender = _to_db_bool(case_input.first_time_offender)
     row.delay_by_accused_days = case_input.delay_by_accused_days
     row.other_cases_pending = _to_db_bool(case_input.other_cases_pending)
+    if reviewed is not None:
+        row.reviewed = 1 if reviewed else 0
     row.updated_at = utc_now_iso()
     session.add(row)
     session.commit()
