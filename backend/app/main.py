@@ -25,7 +25,9 @@ from starlette.responses import Response
 
 from app.api.routes_analyze import limiter
 from app.api.routes_analyze import router as analyze_router
+from app.api.routes_cases import router as cases_router
 from app.api.routes_health import router as health_router
+from app.api.routes_meta import router as meta_router
 from app.config import ENGINE_VERSION, get_settings
 from app.db.seed import load_seed
 from app.db.session import dispose_engine, get_engine
@@ -323,6 +325,8 @@ def create_app() -> FastAPI:
     _register_exception_handlers(application, logger)
     application.include_router(health_router)
     application.include_router(analyze_router)
+    application.include_router(cases_router)
+    application.include_router(meta_router)
     _mount_frontend_spa(application)
     return application
 
