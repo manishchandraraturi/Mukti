@@ -31,16 +31,12 @@ jobs:
           # temporary, no fix available, recheck before release
           pip-audit -r backend/requirements.txt --ignore-vuln CVE-2026-137940
 
-      - name: Check OpenAPI contract drift (when export_openapi.py exists)
+      - name: Check OpenAPI contract drift
         run: |
-          if [ -f backend/app/export_openapi.py ]; then
-            cd backend
-            python -m app.export_openapi
-            cd ..
-            git diff --exit-code contracts/openapi.json
-          else
-            echo "backend/app/export_openapi.py not yet present; skipping contract check."
-          fi
+          cd backend
+          python -m app.export_openapi
+          cd ..
+          git diff --exit-code contracts/openapi.json
 
   frontend:
     runs-on: ubuntu-latest

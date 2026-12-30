@@ -1,0 +1,1617 @@
+{
+  "components": {
+    "schemas": {
+      "AiHealth": {
+        "description": "Gemini AI extraction health status.",
+        "properties": {
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "not_configured",
+              "disabled"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "model"
+        ],
+        "title": "AiHealth",
+        "type": "object"
+      },
+      "AnalyzeResponse": {
+        "description": "Response model for POST /api/analyze.",
+        "properties": {
+          "extraction": {
+            "$ref": "#/components/schemas/ExtractionResult"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EligibilityResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "extraction"
+        ],
+        "title": "AnalyzeResponse",
+        "type": "object"
+      },
+      "AuditItem": {
+        "description": "One audit row as returned by GET /api/cases/{case_id}/audit.",
+        "properties": {
+          "actor": {
+            "title": "Actor",
+            "type": "string"
+          },
+          "as_of_date": {
+            "title": "As Of Date",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "engine_version": {
+            "title": "Engine Version",
+            "type": "string"
+          },
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "title": "Payload",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "event",
+          "actor",
+          "engine_version",
+          "as_of_date",
+          "created_at",
+          "payload"
+        ],
+        "title": "AuditItem",
+        "type": "object"
+      },
+      "AuditListResponse": {
+        "description": "Body for GET /api/cases/{case_id}/audit, newest first.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "AuditListResponse",
+        "type": "object"
+      },
+      "CaseInput": {
+        "description": "The human-editable inputs of a case. Results are computed from these, never stored.",
+        "properties": {
+          "accused_alias": {
+            "title": "Accused Alias",
+            "type": "string"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "court": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court"
+          },
+          "delay_by_accused_days": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Delay By Accused Days",
+            "type": "integer"
+          },
+          "detention_start_date": {
+            "format": "date",
+            "title": "Detention Start Date",
+            "type": "string"
+          },
+          "fir_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fir Number"
+          },
+          "first_time_offender": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Time Offender"
+          },
+          "other_cases_pending": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Cases Pending"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/SectionRef"
+            },
+            "minItems": 1,
+            "title": "Sections",
+            "type": "array"
+          }
+        },
+        "required": [
+          "case_id",
+          "accused_alias",
+          "sections",
+          "detention_start_date"
+        ],
+        "title": "CaseInput",
+        "type": "object"
+      },
+      "CaseListResponse": {
+        "description": "Body for GET /api/cases.",
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CaseView"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "count"
+        ],
+        "title": "CaseListResponse",
+        "type": "object"
+      },
+      "CaseRecord": {
+        "description": "A stored case, as read from the cases table.",
+        "properties": {
+          "accused_alias": {
+            "title": "Accused Alias",
+            "type": "string"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "court": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "delay_by_accused_days": {
+            "default": 0,
+            "title": "Delay By Accused Days",
+            "type": "integer"
+          },
+          "detention_start_date": {
+            "format": "date",
+            "title": "Detention Start Date",
+            "type": "string"
+          },
+          "fir_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fir Number"
+          },
+          "first_time_offender": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Time Offender"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_demo": {
+            "default": false,
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "other_cases_pending": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Cases Pending"
+          },
+          "reviewed": {
+            "default": false,
+            "title": "Reviewed",
+            "type": "boolean"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/SectionRef"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "source_document_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Document Id"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "case_id",
+          "accused_alias",
+          "sections",
+          "detention_start_date",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "CaseRecord",
+        "type": "object"
+      },
+      "CaseView": {
+        "description": "A case together with its result, as returned by the API.",
+        "properties": {
+          "case": {
+            "$ref": "#/components/schemas/CaseRecord"
+          },
+          "result": {
+            "$ref": "#/components/schemas/EligibilityResult"
+          }
+        },
+        "required": [
+          "case",
+          "result"
+        ],
+        "title": "CaseView",
+        "type": "object"
+      },
+      "CreateCaseRequest": {
+        "description": "Body for POST /api/cases (docs/api.md section 4).",
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/CaseInput"
+          },
+          "source_document_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Document Id"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "title": "CreateCaseRequest",
+        "type": "object"
+      },
+      "DbHealth": {
+        "description": "Database connectivity health status.",
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "DbHealth",
+        "type": "object"
+      },
+      "EligibilityResult": {
+        "description": "The Section 479 result. Computed at read time with today's date.",
+        "properties": {
+          "as_of_date": {
+            "format": "date",
+            "title": "As Of Date",
+            "type": "string"
+          },
+          "days_in_custody": {
+            "title": "Days In Custody",
+            "type": "integer"
+          },
+          "days_overdue": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Overdue"
+          },
+          "eligible_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eligible Date"
+          },
+          "engine_version": {
+            "title": "Engine Version",
+            "type": "string"
+          },
+          "legal_notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Legal Notes",
+            "type": "array"
+          },
+          "max_punishment_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Punishment Days"
+          },
+          "max_punishment_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Punishment Label"
+          },
+          "max_term_end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Term End Date"
+          },
+          "one_half_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "One Half Date"
+          },
+          "one_third_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "One Third Date"
+          },
+          "provisional": {
+            "title": "Provisional",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "OVERDUE",
+              "DUE_SOON",
+              "NOT_YET",
+              "NEEDS_REVIEW",
+              "NOT_ELIGIBLE"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ONE_THIRD",
+                  "ONE_HALF"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold"
+          },
+          "working": {
+            "items": {
+              "$ref": "#/components/schemas/WorkingStep"
+            },
+            "title": "Working",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "provisional",
+          "threshold",
+          "max_punishment_label",
+          "max_punishment_days",
+          "one_third_date",
+          "one_half_date",
+          "eligible_date",
+          "max_term_end_date",
+          "days_in_custody",
+          "days_overdue",
+          "reasons",
+          "legal_notes",
+          "working",
+          "engine_version",
+          "as_of_date"
+        ],
+        "title": "EligibilityResult",
+        "type": "object"
+      },
+      "EngineHealth": {
+        "description": "Rule engine health status.",
+        "properties": {
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "EngineHealth",
+        "type": "object"
+      },
+      "EvidenceSpan": {
+        "description": "Where in the order text a value was found, as character offsets.",
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "integer"
+          },
+          "start": {
+            "title": "Start",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "EvidenceSpan",
+        "type": "object"
+      },
+      "ExtractedField": {
+        "description": "One extracted input value with its confidence and provenance.",
+        "properties": {
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceSpan"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "enum": [
+              "regex",
+              "llm",
+              "merged",
+              "default",
+              "missing"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "value",
+          "confidence",
+          "source"
+        ],
+        "title": "ExtractedField",
+        "type": "object"
+      },
+      "ExtractionResult": {
+        "description": "Output of the extraction pipeline: per-field values plus honest status of OCR and AI.",
+        "properties": {
+          "ai": {
+            "additionalProperties": true,
+            "title": "Ai",
+            "type": "object"
+          },
+          "case_draft": {
+            "additionalProperties": true,
+            "title": "Case Draft",
+            "type": "object"
+          },
+          "fields": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ExtractedField"
+            },
+            "title": "Fields",
+            "type": "object"
+          },
+          "ocr": {
+            "additionalProperties": true,
+            "title": "Ocr",
+            "type": "object"
+          },
+          "source_document_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Document Id"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "fields",
+          "case_draft",
+          "text",
+          "source_document_id",
+          "ocr",
+          "ai",
+          "warnings"
+        ],
+        "title": "ExtractionResult",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "description": "Top-level health response matching docs/api.md section 4.",
+        "properties": {
+          "ai": {
+            "$ref": "#/components/schemas/AiHealth"
+          },
+          "db": {
+            "$ref": "#/components/schemas/DbHealth"
+          },
+          "demo_mode": {
+            "title": "Demo Mode",
+            "type": "boolean"
+          },
+          "engine": {
+            "$ref": "#/components/schemas/EngineHealth"
+          },
+          "ocr": {
+            "$ref": "#/components/schemas/OcrHealth"
+          }
+        },
+        "required": [
+          "engine",
+          "ai",
+          "ocr",
+          "db",
+          "demo_mode"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "OcrHealth": {
+        "description": "OCR subsystem health status.",
+        "properties": {
+          "backend": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backend"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "not_configured"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "backend"
+        ],
+        "title": "OcrHealth",
+        "type": "object"
+      },
+      "PatchCaseRequest": {
+        "description": "Partial CaseInput plus optional reviewed flag for PATCH /api/cases/{case_id}.",
+        "properties": {
+          "accused_alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accused Alias"
+          },
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "court": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court"
+          },
+          "delay_by_accused_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delay By Accused Days"
+          },
+          "detention_start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detention Start Date"
+          },
+          "fir_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fir Number"
+          },
+          "first_time_offender": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Time Offender"
+          },
+          "other_cases_pending": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Cases Pending"
+          },
+          "reviewed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed"
+          },
+          "sections": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SectionRef"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sections"
+          }
+        },
+        "title": "PatchCaseRequest",
+        "type": "object"
+      },
+      "Reason": {
+        "description": "A review reason: why a human must look at this case.",
+        "properties": {
+          "code": {
+            "enum": [
+              "MULTIPLE_OFFENCES_479_2",
+              "OTHER_CASES_PENDING_479_2",
+              "FIRST_TIME_UNKNOWN",
+              "OTHER_CASES_UNKNOWN",
+              "SECTION_UNKNOWN",
+              "SECTION_UNVERIFIED",
+              "LIFE_OR_DEATH_OFFENCE",
+              "EXCEEDS_MAX_TERM"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "Reason",
+        "type": "object"
+      },
+      "SectionItem": {
+        "description": "One row of GET /api/sections.",
+        "properties": {
+          "act": {
+            "enum": [
+              "BNS",
+              "IPC"
+            ],
+            "title": "Act",
+            "type": "string"
+          },
+          "life_or_death_option": {
+            "title": "Life Or Death Option",
+            "type": "boolean"
+          },
+          "max_term_label": {
+            "title": "Max Term Label",
+            "type": "string"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "act",
+          "section",
+          "title",
+          "max_term_label",
+          "life_or_death_option",
+          "verified"
+        ],
+        "title": "SectionItem",
+        "type": "object"
+      },
+      "SectionRef": {
+        "description": "One offence section as written in the order, e.g. act=\"IPC\", section=\"379\".",
+        "properties": {
+          "act": {
+            "enum": [
+              "BNS",
+              "IPC"
+            ],
+            "title": "Act",
+            "type": "string"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          }
+        },
+        "required": [
+          "act",
+          "section"
+        ],
+        "title": "SectionRef",
+        "type": "object"
+      },
+      "StatsResponse": {
+        "description": "Body for GET /api/stats.",
+        "properties": {
+          "as_of_date": {
+            "format": "date",
+            "title": "As Of Date",
+            "type": "string"
+          },
+          "due_soon": {
+            "title": "Due Soon",
+            "type": "integer"
+          },
+          "needs_review": {
+            "title": "Needs Review",
+            "type": "integer"
+          },
+          "not_eligible": {
+            "title": "Not Eligible",
+            "type": "integer"
+          },
+          "not_yet": {
+            "title": "Not Yet",
+            "type": "integer"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "overdue",
+          "due_soon",
+          "needs_review",
+          "not_yet",
+          "not_eligible",
+          "as_of_date"
+        ],
+        "title": "StatsResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorkingStep": {
+        "description": "One numbered step of the plain-English working shown to the user.",
+        "properties": {
+          "step": {
+            "title": "Step",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "step",
+          "text"
+        ],
+        "title": "WorkingStep",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Decision-support API for BNSS Section 479 undertrial review.",
+    "title": "Mukti API",
+    "version": "mukti-rules-1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/analyze": {
+      "post": {
+        "description": "Extract CaseInput fields from an uploaded or pasted order and preview eligibility.",
+        "operationId": "analyze_order_api_analyze_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Analyze Order",
+        "tags": [
+          "analyze"
+        ]
+      }
+    },
+    "/api/calculate": {
+      "post": {
+        "description": "Statelessly calculate BNSS Section 479 eligibility for a CaseInput.",
+        "operationId": "calculate_case_api_calculate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Calculate Case",
+        "tags": [
+          "analyze"
+        ]
+      }
+    },
+    "/api/cases": {
+      "get": {
+        "description": "Return cases with results computed live, filtered and sorted at read time.",
+        "operationId": "list_cases_api_cases_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "days_overdue_desc",
+              "title": "Sort",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Cases",
+        "tags": [
+          "cases"
+        ]
+      },
+      "post": {
+        "description": "Create a non-demo case, compute its result, and write CREATED then CALCULATED.",
+        "operationId": "create_case_api_cases_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Case",
+        "tags": [
+          "cases"
+        ]
+      }
+    },
+    "/api/cases/{case_id}": {
+      "delete": {
+        "description": "Delete a demo case only; 404 when missing, 403 for a non-demo case.",
+        "operationId": "delete_case_api_cases__case_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Case",
+        "tags": [
+          "cases"
+        ]
+      },
+      "get": {
+        "description": "Return one case with a freshly computed result, or 404.",
+        "operationId": "get_case_api_cases__case_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Case",
+        "tags": [
+          "cases"
+        ]
+      },
+      "patch": {
+        "description": "Merge a partial input update, recalculate, and write the audit trail.",
+        "operationId": "patch_case_api_cases__case_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchCaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Patch Case",
+        "tags": [
+          "cases"
+        ]
+      }
+    },
+    "/api/cases/{case_id}/audit": {
+      "get": {
+        "description": "Return the audit rows for one case, newest first, with parsed JSON payloads.",
+        "operationId": "list_case_audit_api_cases__case_id__audit_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Case Audit",
+        "tags": [
+          "cases"
+        ]
+      }
+    },
+    "/api/evaluation": {
+      "get": {
+        "description": "Return evaluation/results.json contents, or {\"available\": false} when absent.",
+        "operationId": "get_evaluation_api_evaluation_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Evaluation Api Evaluation Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Evaluation",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "description": "Return truthful service health for engine, AI, OCR, database, and demo mode.",
+        "operationId": "get_health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/sections": {
+      "get": {
+        "description": "Return the law table rows, optionally filtered by query text and act.",
+        "operationId": "list_sections_api_sections_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
+          },
+          {
+            "in": "query",
+            "name": "act",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Act"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SectionItem"
+                  },
+                  "title": "Response List Sections Api Sections Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Sections",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/api/stats": {
+      "get": {
+        "description": "Compute KPI counts live from all stored cases using today's date.",
+        "operationId": "get_stats_api_stats_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Stats",
+        "tags": [
+          "meta"
+        ]
+      }
+    }
+  }
+}
