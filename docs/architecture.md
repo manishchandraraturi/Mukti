@@ -244,7 +244,7 @@ Frontend routes: `/` (Review Queue), `/analyze`, `/cases/:caseId`, `/method`, `/
 
 ## 13. Data flows
 **Analyze:** upload → type and size check → OCR if needed → regex → Gemini (if on) → merge → engine preview (`calculate_eligibility` on the draft where possible) → ExtractionResult to the browser → human edits (each edit calls `POST /api/calculate`) → `POST /api/cases` saves inputs and writes an audit row `CREATED` and `CALCULATED`.
-**Queue:** `GET /api/cases` loads inputs, computes every result with today's date, sorts by status then days overdue.
+**Queue:** `GET /api/cases` loads inputs, computes every result with today's date, and sorts by days overdue descending, empty last, then case id; `days_overdue_asc` is also supported (`docs/api.md` section 4).
 **PDF:** `GET .../application.pdf` loads the case, recalculates, checks allowed status, builds the PDF, writes audit `APPLICATION_GENERATED`.
 
 ## 14. Errors, performance, observability

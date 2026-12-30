@@ -16,6 +16,8 @@ Owner: Manish. Add a row for every new library, stack change or product decision
 | DEC-11 | 2026-12-13 | SQLModel 0.0.50 added to backend/requirements.txt | Selected in docs/architecture.md section 2 as the SQLite ORM + Pydantic boundary layer for cases, source_documents, and audit_log | docs/architecture.md section 2 & PR #8 |
 | DEC-12 | 2026-12-14 | tzdata added to backend/requirements.txt | Required by Python ZoneInfo("Asia/Kolkata") on Windows hosts for IST date calculations | docs/architecture.md section 8 & PR #11 |
 | DEC-13 | 2026-12-14 | python-multipart added to backend/requirements.txt | Required by FastAPI/Starlette for multipart/form-data file uploads on POST /api/analyze | docs/api.md section 4 & P6-b |
+| DEC-14 | 2026-12-30 | Temporary --ignore-vuln CVE-2026-137940 added to pip-audit in .github/workflows/ci.yml | Pillow 13.0.0 (pulled in via pytesseract) has CVE-2026-137940 with no fix version available; must be rechecked before release | pip-audit output & .github/workflows/ci.yml |
+| DEC-15 | 2026-12-30 | Frontend CI audit runs npm audit --omit=dev --audit-level=high | parse5 alerts come through jsdom, which is test-only (devDependencies) and does not ship to production | .github/workflows/ci.yml & frontend/package.json |
 
 ## What changed since the idea submission (copy into the Stage 2 document)
 - Streamlit dashboard became a React web app (DEC-01).

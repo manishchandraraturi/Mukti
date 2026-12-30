@@ -132,7 +132,7 @@ All requirements ship. The **demo cut line** is the end of phase P7: after P7 th
 - Statuses: `OVERDUE`, `DUE_SOON`, `NOT_YET`, `NEEDS_REVIEW`, `NOT_ELIGIBLE`. Reason codes listed in section 8.
 - Results are computed at read time and never stored as truth; the audit log keeps snapshots.
 ### 10.3 Review Queue
-- KPI tiles: total, overdue, due soon, needs review. Table columns: case id, accused alias, offence(s), eligible date, days overdue, status. Default sort: days overdue descending (NEEDS_REVIEW after OVERDUE).
+- KPI tiles: total, overdue, due soon, needs review. Table columns: case id, accused alias, offence(s), eligible date, days overdue, status. Default sort: days overdue descending, empty last, then case id; `days_overdue_asc` also supported.
 - Empty, loading and error states are required.
 ### 10.4 Analyze flow
 - Drop or paste, progress with aria-live text, editable field list, live recalculation, Save.
