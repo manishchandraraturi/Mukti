@@ -3,14 +3,16 @@ services:
     name: mukti-undertrial-radar
     runtime: docker
     plan: free
+    autoDeploy: true
     healthCheckPath: /api/health
     envVars:
       - key: APP_ENV
         value: production
       - key: DEMO_MODE
         value: "true"
+      # Set to "false" until P3-d completes primary-text law verification for every section.
       - key: REQUIRE_VERIFIED_SECTIONS
-        value: "true"
+        value: "false"
       - key: AI_EXTRACTION_ENABLED
         value: "true"
       - key: OCR_BACKEND
