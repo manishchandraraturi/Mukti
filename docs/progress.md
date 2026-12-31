@@ -22,7 +22,7 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | P7 | DONE | P7-a, P7-b, P7-c, P7-d, P7-e DONE (Queue, Analyze, Case Detail, Method & Evidence, 360/768/1280px screenshots — Demo Cut Line reached) |
 | P8 | NOT STARTED | |
 | P9 | NOT STARTED | |
-| P10 | NOT STARTED | |
+| P10 | IN PROGRESS | Lead reassignment: Manish covered P10-a (`demo_path.spec.mjs` E2E), P10-b (`test_security.py` 9/10 + audits), P10-c (`ADD-17` a11y pass). Only P6-c PDF escaping test & live PDF download click remain. |
 | P11 | NOT STARTED | |
 | P12 | NOT STARTED | |
 
@@ -89,6 +89,7 @@ Format: `YYYY-MM-DD — Pn — what changed — evidence link`.
 - 2026-12-16 — P3-c, P2-b & Startup Seed — `NEEDS_REVIEW`/provisional/max-term review tests (`test_review.py`), 12 fictional demo seed cases (`seed_cases.json`), repository (`repository.py`), and idempotent FastAPI startup `lifespan` seeding — `reports/shreesha/P3-c.md`, `reports/shreesha/P2-b.md`, `reports/manish/p2b-seed-startup.md`
 - 2026-12-31 — P7-b (part 1) — Typed API client, `DetentionTimeline` SVG (`ADD-01`), `EligibilityPanel` (`SRC-25`), and human-in-the-loop `/analyze` workspace (`ADD-05`) — `reports/manish/P7-b-analyze.md`
 - 2026-12-31 — P7 — Completed Review Queue (`/`), Case Detail (`/cases/:caseId`), Method & Evidence (`/method`), and responsive verification at 360/768/1280px (`SRC-23`, `SRC-25`, `ADD-07`, `ADD-10`, `DSN-06`) — `reports/manish/P7-complete.md`
+- 2026-12-31 — P10 — Lead reassignment: Manish completed security test suite (9/10 executable, item 5 blocked by P6-c), `npm audit --omit=dev` (0 vulns), `pip-audit` report, skip-to-content a11y fix (`ADD-17`), and live headless Edge E2E demo path (`ADD-18`) — `reports/manish/P10.md`
 
 ## Rule
 This file must be updated every time a slice is merged and every time a phase is completed, so the next AI session does not repeat work or get confused. If this file disagrees with the code, fix this file in the same PR.
