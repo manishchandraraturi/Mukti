@@ -47,8 +47,8 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | ADD-14 | Maximum-term warning when custody exceeds the maximum term (third proviso). | P3 | DONE | `backend/app/engine/rules.py:212-223`, `backend/tests/engine/test_review.py` |
 | ADD-15 | API contract is the single source: OpenAPI exported and committed; frontend types generated from it. | P6 | NOT STARTED | - |
 | ADD-16 | Untrusted-text safety: strict JSON schema for AI output, escaped PDF text, upload type and size limits. | P5 | DONE | `backend/app/extraction/llm_extract.py:29-48`, `backend/app/extraction/file_detect.py:22-54`, `backend/tests/extraction/test_llm_extract.py`, `backend/tests/extraction/test_pipeline.py` |
-| ADD-17 | Accessibility pass: keyboard, contrast, aria-live progress. | P10 | NOT STARTED | - |
-| ADD-18 | End-to-end browser test of the whole demo path. | P10 | NOT STARTED | - |
+| ADD-17 | Accessibility pass: keyboard, contrast, aria-live progress. | P10 | DONE | `frontend/src/app/AppShell.tsx` (skip link + landmarks), `frontend/e2e/demo_path.spec.mjs` (Steps 1, 2, 7: keyboard Enter, single `<h1>`, `prefers-reduced-motion: reduce`), `frontend/src/components/DetentionTimeline.tsx` (`role="img"` + text summary) |
+| ADD-18 | End-to-end browser test of the whole demo path. | P10 | IN PROGRESS | `frontend/e2e/demo_path.spec.mjs` (`E2E_DEMO_PATH_RESULT=PASS`, Steps 1–7 against live `uvicorn`; live PDF download click awaits `P6-c`) |
 | DSN-01 | Design tokens as CSS variables; components use tokens only (no hex in components). | P1 | DONE | `frontend/src/styles/tokens.css:1-58`, `frontend/tailwind.config.ts:1-85`, `frontend/src/components/*.tsx` |
 | DSN-02 | Typography as specified: Source Serif 4, IBM Plex Sans, IBM Plex Mono. | P1 | DONE | `frontend/src/main.tsx:1-5`, `frontend/package.json` |
 | DSN-03 | App shell: top bar, nav, content width, footer health chips, decision-support banner. | P1 | DONE | `frontend/src/app/AppShell.tsx:1-50`, `frontend/src/app/TopBar.tsx:1-97`, `frontend/src/app/HealthFooter.tsx:1-54`, `evidence/P1/queue-1280.png`, `evidence/P1/queue-360.png` |
