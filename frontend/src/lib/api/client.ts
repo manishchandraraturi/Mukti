@@ -2,8 +2,16 @@ import { buildApiUrl } from "./health";
 import type {
   AnalyzeResponse,
   ApiErrorEnvelope,
+  AuditListResponse,
   CaseInput,
+  CaseListResponse,
+  CaseView,
   EligibilityResult,
+  EvaluationResponse,
+  PatchCaseRequest,
+  SectionItem,
+  StatsResponse,
+  Status,
 } from "./types";
 
 const PASSCODE_STORAGE_KEY = "mukti.access_passcode";
@@ -143,4 +151,153 @@ export async function createCase(
   const payload = await parseJsonOrThrow<CaseViewPayload>(response);
   const savedCaseId = payload.case?.case_id ?? input.case_id;
   return { case_id: savedCaseId };
+}
+
+async function ensureOk(response: Response): Promise<void> {
+  if (response.ok) {
+    return;
+  }
+  let payload: unknown = null;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new ApiClientError(
+      response.status,
+      "INTERNAL",
+      `Request failed with status ${response.status}.`,
+    );
+  }
+  if (isErrorEnvelope(payload)) {
+    throw new ApiClientError(
+      response.status,
+      payload.error.code,
+      payload.error.message,
+      payload.error.details ?? {},
+    );
+  }
+  throw new ApiClientError(
+    response.status,
+    "INTERNAL",
+    `Request failed with status ${response.status}.`,
+  );
+}
+
+export async function getStats(): Promise<StatsResponse> {
+  const response = await fetch(buildApiUrl("/api/stats"), {
+    headers: {
+      Accept: "application/json",
+      ...readPasscodeHeader(),
+    },
+  });
+  return parseJsonOrThrow<StatsResponse>(response);
+}
+
+export async function listCases(params?: {
+  status?: Status;
+  q?: string;
+  sort?: "days_overdue_desc" | "days_overdue_asc";
+}): Promise<CaseListResponse> {
+  const search = new URLSearchParams();
+  if (params?.status) {
+    search.set("status", params.status);
+  }
+  if (params?.q && params.q.trim()) {
+    search.set("q", params.q.trim());
+  }
+  if (params?.sort) {
+    search.set("sort", params.sort);
+  }
+  const query = search.toString();
+  const path = query ? `/api/cases?${query}` : "/api/cases";
+  const response = await fetch(buildApiUrl(path), {
+    headers: {
+      Accept: "application/json",
+      ...readPasscodeHeader(),
+    },
+  });
+  return parseJsonOrThrow<CaseListResponse>(response);
+}
+
+export async function getCase(caseId: string): Promise<CaseView> {
+  const response = await fetch(buildApiUrl(`/api/cases/${encodeURIComponent(caseId)}`), {
+    headers: {
+      Accept: "application/json",
+      ...readPasscodeHeader(),
+    },
+  });
+  return parseJsonOrThrow<CaseView>(response);
+}
+
+export async function updateCase(
+  caseId: string,
+  patch: PatchCaseRequest,
+): Promise<CaseView> {
+  const response = await fetch(buildApiUrl(`/api/cases/${encodeURIComponent(caseId)}`), {
+    method: "PATCH",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      ...readPasscodeHeader(),
+    },
+    body: JSON.stringify(patch),
+  });
+  return parseJsonOrThrow<CaseView>(response);
+}
+
+export async function deleteDemoCase(caseId: string): Promise<void> {
+  const response = await fetch(buildApiUrl(`/api/cases/${encodeURIComponent(caseId)}`), {
+    method: "DELETE",
+    headers: {
+      Accept: "application/json",
+      ...readPasscodeHeader(),
+    },
+  });
+  await ensureOk(response);
+}
+
+export async function listCaseAudit(caseId: string): Promise<AuditListResponse> {
+  const response = await fetch(
+    buildApiUrl(`/api/cases/${encodeURIComponent(caseId)}/audit`),
+    {
+      headers: {
+        Accept: "application/json",
+        ...readPasscodeHeader(),
+      },
+    },
+  );
+  return parseJsonOrThrow<AuditListResponse>(response);
+}
+
+export async function downloadApplicationPdf(caseId: string): Promise<Blob> {
+  const response = await fetch(
+    buildApiUrl(`/api/cases/${encodeURIComponent(caseId)}/application.pdf`),
+    {
+      headers: {
+        Accept: "application/pdf",
+        ...readPasscodeHeader(),
+      },
+    },
+  );
+  await ensureOk(response);
+  return response.blob();
+}
+
+export async function listSections(): Promise<SectionItem[]> {
+  const response = await fetch(buildApiUrl("/api/sections"), {
+    headers: {
+      Accept: "application/json",
+      ...readPasscodeHeader(),
+    },
+  });
+  return parseJsonOrThrow<SectionItem[]>(response);
+}
+
+export async function getEvaluation(): Promise<EvaluationResponse> {
+  const response = await fetch(buildApiUrl("/api/evaluation"), {
+    headers: {
+      Accept: "application/json",
+      ...readPasscodeHeader(),
+    },
+  });
+  return parseJsonOrThrow<EvaluationResponse>(response);
 }
