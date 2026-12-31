@@ -27,15 +27,15 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | SRC-22 | Calculate the BNSS Section 479 date: one-half, or one-third for first-time offenders; exclude death/life offences; exclude delay caused by the accused. | P3 | DONE | `backend/app/engine/rules.py:43-100`, `backend/tests/engine/test_core.py` |
 | SRC-23 | Dashboard ranks cases by days overdue. | P7 | NOT STARTED | - |
 | SRC-24 | Draft bail application PDF in one click. | P6 | NOT STARTED | - |
-| SRC-25 | A human always decides: Mukti shows its working for every date and never auto-files anything. | P7 | NOT STARTED | - |
+| SRC-25 | A human always decides: Mukti shows its working for every date and never auto-files anything. | P7 | IN PROGRESS | `frontend/src/components/EligibilityPanel.tsx`, `frontend/src/features/analyze/AnalyzePage.tsx` (Case Detail page pending) |
 | SRC-26 | Synthetic sample data only: no real prisoner data anywhere in the repo. | P2 | DONE | `backend/data/seed_cases.json` (12 labelled fictional rows), `backend/tests/db/test_seed.py` |
 | SRC-27 | Law rules checked by a law student before the demo. | P3 | NOT STARTED | - |
 | SRC-28 | Built with free/open-source tools; rough cost Rs 0 to 1,500. | P11 | NOT STARTED | - |
-| ADD-01 | Detention timeline visual: start, one-third, one-half, maximum term, today marker, delay segment. | P7 | NOT STARTED | - |
+| ADD-01 | Detention timeline visual: start, one-third, one-half, maximum term, today marker, delay segment. | P7 | DONE | `frontend/src/components/DetentionTimeline.tsx`, `frontend/src/components/DetentionTimeline.test.tsx` |
 | ADD-02 | NEEDS_REVIEW status for contested or unknown situations (multiple offences or cases under 479(2), unknown first-time flag, unknown other cases, unknown or unverified section) with provisional dates; never silently decided. | P3 | DONE | `backend/app/engine/rules.py`, `backend/tests/engine/test_review.py` |
 | ADD-03 | Evaluation harness: field-level and end-to-end accuracy, split by order type, ablation (regex-only vs AI-assisted), timing, failure list. | P8 | NOT STARTED | - |
 | ADD-04 | Reproducible Kaggle notebook and public synthetic dataset for the evaluation results. | P8 | NOT STARTED | - |
-| ADD-05 | Human-in-the-loop extraction: editable fields with evidence highlights and per-field confidence. | P7 | NOT STARTED | - |
+| ADD-05 | Human-in-the-loop extraction: editable fields with evidence highlights and per-field confidence. | P7 | DONE | `frontend/src/features/analyze/AnalyzePage.tsx`, `AnalyzeForm.tsx`, `EvidenceViewer.tsx`, `AnalyzePage.test.tsx` |
 | ADD-06 | Offence-section law table in git with source URL and verified flag; release check fails if an evaluation order uses an unverified section. | P3 | NOT STARTED | - |
 | ADD-07 | Labelled demo mode with seeded fictional cases and a visible banner. | P2 | IN PROGRESS | `backend/data/seed_cases.json`, `backend/app/db/seed.py`, `backend/app/main.py` (`lifespan`), `backend/tests/health/test_startup_seed.py` (frontend visible demo banner pending P7) |
 | ADD-08 | Truthful health endpoint and footer chips: engine, AI and OCR each show ok or not_configured. | P0 | DONE | `backend/app/api/routes_health.py:114-123`, `backend/tests/health/test_health.py`, `frontend/src/app/HealthFooter.tsx:39-53`, `frontend/src/app/AppShell.test.tsx:32-76`, `evidence/P1/queue-1280.png` |

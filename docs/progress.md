@@ -19,7 +19,7 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | P4 | DONE | P4-a, P4-b DONE (regex extractors with spans, magic bytes, pypdf, offline pipeline) |
 | P5 | DONE | P5-a, P5-b DONE (Tesseract + Gemini OCR, strict-schema LLM extraction, merge rules, SHA-256 cache) |
 | P6 | IN PROGRESS | P6-b DONE (`POST /api/analyze`, `POST /api/calculate`, `slowapi` rate limiting, error mapping) |
-| P7 | NOT STARTED | |
+| P7 | IN PROGRESS | P7-b part 1 DONE (API client, `DetentionTimeline`, `EligibilityPanel`, live `/analyze` workspace) |
 | P8 | NOT STARTED | |
 | P9 | NOT STARTED | |
 | P10 | NOT STARTED | |
@@ -87,6 +87,7 @@ Format: `YYYY-MM-DD — Pn — what changed — evidence link`.
 - 2026-12-13 — P2-a — Canonical `schemas.py`, SQLModel DB tables + immutable `audit_log` triggers, and extraction contract sync — `reports/shreesha/P2-a.md`, `reports/manish/p2a-contract-sync.md`
 - 2026-12-14 — P3-a / P3-b & P6-b — Offence-section law table (`sections.json`), `calculate_eligibility` core, `POST /api/analyze` & `POST /api/calculate`, `slowapi` rate limiting, and centralized error mapping — `reports/shreesha/P3-a.md`, `reports/shreesha/P3-b.md`, `reports/manish/P6-b.md`
 - 2026-12-16 — P3-c, P2-b & Startup Seed — `NEEDS_REVIEW`/provisional/max-term review tests (`test_review.py`), 12 fictional demo seed cases (`seed_cases.json`), repository (`repository.py`), and idempotent FastAPI startup `lifespan` seeding — `reports/shreesha/P3-c.md`, `reports/shreesha/P2-b.md`, `reports/manish/p2b-seed-startup.md`
+- 2026-12-31 — P7-b (part 1) — Typed API client, `DetentionTimeline` SVG (`ADD-01`), `EligibilityPanel` (`SRC-25`), and human-in-the-loop `/analyze` workspace (`ADD-05`) — `reports/manish/P7-b-analyze.md`
 
 ## Rule
 This file must be updated every time a slice is merged and every time a phase is completed, so the next AI session does not repeat work or get confused. If this file disagrees with the code, fix this file in the same PR.
