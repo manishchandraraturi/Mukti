@@ -58,9 +58,9 @@ Update only at merge time, with evidence (file:line, test name, screenshot path)
 | DSN-07 | Distinct identity: paper, ink and saffron; no default UI-kit look; no purple gradients. | P1 | DONE | `frontend/src/styles/tokens.css:1-58`, `frontend/tailwind.config.ts:1-85` |
 | DSN-08 | Barred-window doodle used in empty states. | P1 | DONE | `frontend/src/assets/doodle-window.svg`, `frontend/src/features/queue/QueuePage.tsx:18-24`, `frontend/src/features/case/CaseDetailPage.tsx:20-26`, `frontend/src/features/method/MethodPage.tsx:20-26`, `frontend/src/app/NotFoundPage.tsx:16-22`, `evidence/P1/404-1280.png` |
 | DSN-09 | Motion rules and reduced-motion support. | P1 | DONE | `frontend/src/styles/index.css:49-65`, `frontend/src/components/Components.test.tsx` |
-| DEL-01 | README with install, run, test and deploy steps. | P12 | NOT STARTED | - |
-| DEL-02 | docs/system-design.md completed. | P12 | NOT STARTED | - |
-| DEL-03 | docs/demo-script.md timed to the video. | P12 | NOT STARTED | - |
+| DEL-01 | README with install, run, test and deploy steps. | P12 | DONE | `README.md` (local dev, tests, E2E, Docker, Render deploy, env var reference) |
+| DEL-02 | docs/system-design.md completed. | P12 | DONE | `docs/system-design.md` (architecture diagram, data model, engine, extraction, security, failure modes, versions) |
+| DEL-03 | docs/demo-script.md timed to the video. | P12 | DONE | `docs/demo-script.md` (4:00 timed script aligned to `SRC-07`–`SRC-15`; video recording pending) |
 | DEL-04 | Stage 2 document PDF. | P12 | NOT STARTED | - |
 | DEL-05 | Video link. | P12 | NOT STARTED | - |
 | DEL-06 | Final spec audit: every row in SPEC_CHECKLIST is DONE or an honest SPEC GAP. | P12 | NOT STARTED | - |

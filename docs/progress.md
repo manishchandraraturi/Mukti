@@ -23,7 +23,7 @@ Owner: Manish only. Update after EVERY merged slice and every completed phase. A
 | P8 | NOT STARTED | |
 | P9 | NOT STARTED | |
 | P10 | IN PROGRESS | Lead reassignment: Manish covered P10-a (`demo_path.spec.mjs` E2E), P10-b (`test_security.py` 9/10 + audits), P10-c (`ADD-17` a11y pass). Only P6-c PDF escaping test & live PDF download click remain. |
-| P11 | NOT STARTED | |
+| P11 | IN PROGRESS | `Dockerfile` and `render.yaml` verified (`autoDeploy: true`, `REQUIRE_VERIFIED_SECTIONS=false` until `P3-d`); live Render URL (`DEL-07`) pending human Render setup |
 | P12 | NOT STARTED | |
 
 ## Verified and unverified external facts
@@ -90,6 +90,7 @@ Format: `YYYY-MM-DD — Pn — what changed — evidence link`.
 - 2026-12-31 — P7-b (part 1) — Typed API client, `DetentionTimeline` SVG (`ADD-01`), `EligibilityPanel` (`SRC-25`), and human-in-the-loop `/analyze` workspace (`ADD-05`) — `reports/manish/P7-b-analyze.md`
 - 2026-12-31 — P7 — Completed Review Queue (`/`), Case Detail (`/cases/:caseId`), Method & Evidence (`/method`), and responsive verification at 360/768/1280px (`SRC-23`, `SRC-25`, `ADD-07`, `ADD-10`, `DSN-06`) — `reports/manish/P7-complete.md`
 - 2026-12-31 — P10 — Lead reassignment: Manish completed security test suite (9/10 executable, item 5 blocked by P6-c), `npm audit --omit=dev` (0 vulns), `pip-audit` report, skip-to-content a11y fix (`ADD-17`), and live headless Edge E2E demo path (`ADD-18`) — `reports/manish/P10.md`
+- 2026-12-31 — P11 & P12 docs — Finalized `render.yaml`, verified `Dockerfile` + production-mode SPA smoke test, completed `README.md` (`DEL-01`), `docs/system-design.md` (`DEL-02`), and `docs/demo-script.md` (`DEL-03`) — `reports/manish/P11-docs.md`
 
 ## Rule
 This file must be updated every time a slice is merged and every time a phase is completed, so the next AI session does not repeat work or get confused. If this file disagrees with the code, fix this file in the same PR.
