@@ -30,9 +30,9 @@ export function StatTile({ label, value, status, active = false, onClick }: Stat
 
   const content = (
     <>
-      <div className="flex w-full items-center justify-between gap-2">
+      <div className="flex w-full flex-wrap items-center justify-between gap-1.5">
         <span className="text-xs font-semibold uppercase tracking-[0.06em] text-ink-500">{label}</span>
-        {status ? <StatusPill status={status} /> : null}
+        {status ? <StatusPill status={status} className="whitespace-nowrap" /> : null}
       </div>
       <span className="font-display text-[32px] font-semibold leading-[40px] tabular-nums text-ink-900">
         {formatIndianCount(value)}
