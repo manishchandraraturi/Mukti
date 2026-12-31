@@ -12,15 +12,41 @@ function stubHealthResponse(overrides: Partial<{
   const { aiStatus = "not_configured", ocrStatus = "ok", demoMode = true } = overrides;
   vi.stubGlobal(
     "fetch",
-    vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        engine: { status: "ok", version: "mukti-rules-1.0.0" },
-        ai: { status: aiStatus, model: aiStatus === "ok" ? "gemini-2.5-flash" : null },
-        ocr: { status: ocrStatus, backend: ocrStatus === "ok" ? "tesseract" : null },
-        db: { status: "ok" },
-        demo_mode: demoMode,
-      }),
+    vi.fn().mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/api/stats")) {
+        return {
+          ok: true,
+          json: async () => ({
+            total: 0,
+            overdue: 0,
+            due_soon: 0,
+            needs_review: 0,
+            not_yet: 0,
+            not_eligible: 0,
+            as_of_date: "2026-12-31",
+          }),
+        };
+      }
+      if (url.includes("/api/cases")) {
+        return { ok: true, json: async () => ({ items: [], count: 0 }) };
+      }
+      if (url.includes("/api/sections")) {
+        return { ok: true, json: async () => [] };
+      }
+      if (url.includes("/api/evaluation")) {
+        return { ok: true, json: async () => ({ available: false }) };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          engine: { status: "ok", version: "mukti-rules-1.0.0" },
+          ai: { status: aiStatus, model: aiStatus === "ok" ? "gemini-2.5-flash" : null },
+          ocr: { status: ocrStatus, backend: ocrStatus === "ok" ? "tesseract" : null },
+          db: { status: "ok" },
+          demo_mode: demoMode,
+        }),
+      };
     }),
   );
 }
@@ -58,8 +84,10 @@ describe("AppShell", () => {
       expect(screen.getByText("OCR: ok")).toBeInTheDocument();
     });
 
-    const doodleImg = screen.getByRole("img", { name: "Barred window with a bird" });
-    expect(doodleImg).toHaveAttribute("src", expect.stringMatching(/doodle-window|data:image\/svg\+xml/));
+    await waitFor(() => {
+      const doodleImg = screen.getByRole("img", { name: "Barred window with a bird" });
+      expect(doodleImg).toHaveAttribute("src", expect.stringMatching(/doodle-window|data:image\/svg\+xml/));
+    });
   });
 
   it("hides demo chip when demo_mode is false and shows unreachable on fetch failure", async () => {
