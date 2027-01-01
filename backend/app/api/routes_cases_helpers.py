@@ -9,6 +9,7 @@ can move "today" without touching the database.
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from typing import Any
 
@@ -99,6 +100,12 @@ def sort_key(view: CaseView, sort: str) -> tuple[int, int, str]:
         return (1, 0, view.case.case_id)
     primary = -days if sort == "days_overdue_desc" else days
     return (0, primary, view.case.case_id)
+
+
+def application_filename(case_id: str) -> str:
+    """Return a header-safe PDF filename for the application Content-Disposition."""
+    safe = re.sub(r"[^A-Za-z0-9._-]", "_", case_id).strip("._")[:80] or "case"
+    return f"application-{safe}.pdf"
 
 
 def audit_payload(case_input: CaseInput, result: EligibilityResult) -> dict[str, Any]:

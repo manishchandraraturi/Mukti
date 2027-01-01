@@ -18,17 +18,20 @@ from sqlmodel import Session
 from app.api.routes_cases_helpers import (
     VALID_SORTS,
     VALID_STATUSES,
+    application_filename,
     audit_item,
     build_case_view,
     current_today,
     matches_query,
     merge_case_input,
+    record_to_input,
     sort_key,
     write_audit_event,
 )
 from app.db import repository
 from app.db.session import get_session
 from app.engine.rules import calculate_eligibility
+from app.pdf.application import ApplicationNotAvailableError, build_application_pdf
 from app.schemas import CaseInput, CaseView, SectionRef
 
 router = APIRouter(prefix="/api", tags=["cases"])
@@ -195,6 +198,34 @@ def delete_case(case_id: str, session: SessionDep) -> Response:
     except repository.NotDemoCaseError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from None
     return Response(status_code=204)
+
+
+@router.get("/cases/{case_id}/application.pdf")
+def get_application_pdf(case_id: str, session: SessionDep) -> Response:
+    """Return the draft Section 479(3) application PDF, or 409 APPLICATION_NOT_AVAILABLE."""
+    record = _require_case(session, case_id)
+    result = build_case_view(record).result
+    try:
+        pdf_bytes = build_application_pdf(record, result)
+    except ApplicationNotAvailableError as exc:
+        return JSONResponse(
+            status_code=409,
+            content={
+                "error": {
+                    "code": "APPLICATION_NOT_AVAILABLE",
+                    "message": str(exc),
+                    "details": {"status": result.status},
+                }
+            },
+        )
+    write_audit_event(session, "APPLICATION_GENERATED", record, record_to_input(record), result)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{application_filename(record.case_id)}"'
+        },
+    )
 
 
 @router.get("/cases/{case_id}/audit", response_model=AuditListResponse)
