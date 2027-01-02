@@ -36,7 +36,7 @@ Returns `{ "engine": {"status":"ok","version":"mukti-rules-1.0.0"}, "ai": {"stat
 ### GET /api/stats
 Returns `{ "total": int, "overdue": int, "due_soon": int, "needs_review": int, "not_yet": int, "not_eligible": int, "as_of_date": date }`.
 ### GET /api/sections?query=&act=
-Returns a list of `{ act, section, title, max_term_label, life_or_death_option, verified }`.
+Returns a list of `{ act, section, title, max_term_label, life_or_death_option, verified, source_url }`.
 ### GET /api/evaluation
 Returns the contents of `evaluation/results.json` (shape in docs/architecture.md section 11), or `{ "available": false }` when no run exists.
 ### POST /api/analyze
@@ -46,7 +46,7 @@ Body: `CaseInput`. Returns `EligibilityResult`. Stateless: nothing is saved. Err
 ### GET /api/cases?status=&q=&sort=
 `status` one of the five statuses; `q` matches case_id, alias or section; `sort` default `days_overdue_desc`. Returns `{ "items": [CaseView], "count": int }` where `CaseView = { case: CaseRecord, result: EligibilityResult }`.
 ### POST /api/cases
-Body: `{ "input": CaseInput, "source_document_id": str | null }`. Creates the case, writes audit `CREATED` and `CALCULATED`. Returns `CaseView` with 201. Errors: 409, 422.
+Body: `{ "input": CaseInput, "source_document_id": str | null }`. Creates the case, writes audit `CREATED` and `CALCULATED`. Returns `CaseView` with 201. `case_id` must match `^[A-Za-z0-9._-]{1,64}$` (no `/`); invalid IDs return HTTP 422 `VALIDATION_ERROR`. Errors: 409, 422.
 ### GET /api/cases/{case_id}
 Returns `CaseView` or 404.
 ### PATCH /api/cases/{case_id}

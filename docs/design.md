@@ -11,8 +11,10 @@ Everything in this file is product UI and must be built. The Stage 1 deck's dood
 ```css
 :root {
   /* surfaces */
-  --paper: #F7F4EC;          --surface: #FFFFFF;        --surface-sunk: #EFEBDF;
-  --border: #D9D3C3;         --border-strong: #B9B2A0;
+  --paper: #F4F6FB;          --surface: #FFFFFF;        --surface-sunk: #E9EDF6;
+  --border: #D5DCEA;         --border-strong: #B4BFD6;
+  /* deck theme */
+  --navy-900: #0B1426;       --halo: #9FB3D9;
   /* text */
   --ink-900: #1B2A41;        --ink-700: #34465F;        --ink-500: #5B6B82;
   --ink-on-accent: #1B2A41;  --ink-inverse: #FFFFFF;
@@ -134,3 +136,4 @@ Breakpoints: 360 (phone), 768 (tablet), 1024, 1280 (desktop). Phone: top bar bec
 ## 11. Declared deviations
 - D-01 No dark mode in v1. Revert: add a `[data-theme=dark]` token set.
 - D-02 Tablet (768) uses the desktop table with horizontal scroll if needed. Revert: build a card layout.
+- D-03 Cool deck palette (`--paper: #F4F6FB`, `--surface-sunk: #E9EDF6`, `--border: #D5DCEA`, `--border-strong: #B4BFD6`, `--navy-900: #0B1426`, `--halo: #9FB3D9`) replaces the warm paper tone, with two blurred decorative background circles (no CSS gradients) and a dark navy hero band on `/method`. Revert: restore warm paper tokens from git history.
