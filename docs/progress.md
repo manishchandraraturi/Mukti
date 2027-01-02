@@ -92,6 +92,7 @@ Format: `YYYY-MM-DD — Pn — what changed — evidence link`.
 - 2026-12-31 — P10 — Lead reassignment: Manish completed security test suite (9/10 executable, item 5 blocked by P6-c), `npm audit --omit=dev` (0 vulns), `pip-audit` report, skip-to-content a11y fix (`ADD-17`), and live headless Edge E2E demo path (`ADD-18`) — `reports/manish/P10.md`
 - 2026-12-31 — P11 & P12 docs — Finalized `render.yaml`, verified `Dockerfile` + production-mode SPA smoke test, completed `README.md` (`DEL-01`), `docs/system-design.md` (`DEL-02`), and `docs/demo-script.md` (`DEL-03`) — `reports/manish/P11-docs.md`
 - 2027-01-02 — FIX-1 — Truthful `ai.status` requiring both key and model in `/api/health`, `Load sample order` button + zero-sections and `415` guidance on `/analyze`, and live `GET /api/cases/{case_id}/application.pdf` verification after `P6-c` merge — `reports/manish/fix-1.md`
+- 2027-01-02 — STORY-1 — Built 6-scene 4-layer 3D scroll-telling `/story` route with hinged prison gates, damped `requestAnimationFrame` physics, reduced-motion fallback, and `"Story"` first in top nav — `reports/manish/story-1.md`
 
 ## Rule
 This file must be updated every time a slice is merged and every time a phase is completed, so the next AI session does not repeat work or get confused. If this file disagrees with the code, fix this file in the same PR.
