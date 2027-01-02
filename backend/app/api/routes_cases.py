@@ -21,6 +21,7 @@ from app.api.routes_cases_helpers import (
     application_filename,
     audit_item,
     build_case_view,
+    case_id_error,
     current_today,
     matches_query,
     merge_case_input,
@@ -138,6 +139,9 @@ def list_cases(
 def create_case(body: CreateCaseRequest, session: SessionDep) -> CaseView | JSONResponse:
     """Create a non-demo case, compute its result, and write CREATED then CALCULATED."""
     case_input = body.input
+    problem = case_id_error(case_input.case_id)
+    if problem is not None:
+        raise HTTPException(status_code=422, detail=problem)
     _reject_future_date(case_input.detention_start_date)
     try:
         record = repository.create_case(

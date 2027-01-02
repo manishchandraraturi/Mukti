@@ -52,7 +52,10 @@ def test_sections_shape_labels_search_and_act_filter(client: TestClient) -> None
             "max_term_label",
             "life_or_death_option",
             "verified",
+            "source_url",
         }
+        assert isinstance(item["source_url"], str)
+        assert item["source_url"].startswith("https://")
     by_ref = {(item["act"], item["section"]): item for item in items}
     assert by_ref[("IPC", "379")]["max_term_label"] == "3 years"
     assert by_ref[("IPC", "379")]["life_or_death_option"] is False

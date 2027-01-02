@@ -29,6 +29,8 @@ VALID_STATUSES: tuple[str, ...] = (
     "NOT_ELIGIBLE",
 )
 VALID_SORTS: tuple[str, ...] = ("days_overdue_desc", "days_overdue_asc")
+CASE_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]+$")
+CASE_ID_MAX_LENGTH = 64
 CASE_INPUT_FIELDS: tuple[str, ...] = (
     "case_id",
     "accused_alias",
@@ -100,6 +102,21 @@ def sort_key(view: CaseView, sort: str) -> tuple[int, int, str]:
         return (1, 0, view.case.case_id)
     primary = -days if sort == "days_overdue_desc" else days
     return (0, primary, view.case.case_id)
+
+
+def case_id_error(case_id: str) -> str | None:
+    """Return a message when a POST case_id breaks the URL-safe rule, else None.
+
+    fullmatch is used because ``$`` also matches before a trailing newline. Only
+    POST /api/cases uses this rule; extraction drafts keep their case numbers.
+    """
+    if not case_id:
+        return "case_id cannot be empty."
+    if len(case_id) > CASE_ID_MAX_LENGTH:
+        return f"case_id must be at most {CASE_ID_MAX_LENGTH} characters."
+    if CASE_ID_PATTERN.fullmatch(case_id) is None:
+        return "case_id can contain only letters, digits, dot, dash and underscore."
+    return None
 
 
 def application_filename(case_id: str) -> str:

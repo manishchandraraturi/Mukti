@@ -54,6 +54,7 @@ class SectionItem(BaseModel):
     max_term_label: str
     life_or_death_option: bool
     verified: bool
+    source_url: str
 
 
 def _max_term_label(record: SectionRecord) -> str:
@@ -121,6 +122,7 @@ def list_sections(query: str | None = None, act: str | None = None) -> list[Sect
                 max_term_label=_max_term_label(record),
                 life_or_death_option=record.life_or_death_option,
                 verified=record.verified,
+                source_url=record.source_url,
             )
         )
     return items
