@@ -109,6 +109,6 @@ def test_pdf_route_escapes_markup_in_alias_and_court(client: TestClient) -> None
     assert resp.status_code == 200
     text = _pdf_text(resp.content)
     assert payload in text
-    assert "IN THE COURT OF <i>Court</i> & Co" in text
+    assert "Before: <i>Court</i> & Co" in text
     assert "&lt;" not in text
     assert "&amp;" not in text

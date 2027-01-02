@@ -67,7 +67,8 @@ def test_overdue_pdf_contains_required_content() -> None:
     text = "\n".join(pages)
 
     assert "DRAFT" in text
-    assert "IN THE COURT OF Court of Test (fictional)" in text
+    assert "Before: Court of Test (fictional)" in text
+    assert text.count("Court of Test (fictional)") == 1
     assert "APPLICATION UNDER SECTION 479(3) OF THE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023" in (
         text
     )
@@ -133,7 +134,7 @@ def test_needs_review_banner_reasons_and_unknown_values() -> None:
     for reason in computed.reasons:
         assert reason.code in text
     assert "Not known" in text
-    assert "IN THE COURT OF [to be filled]" in text
+    assert "Before: [to be filled]" in text
 
 
 def test_not_eligible_result_is_refused() -> None:
@@ -181,6 +182,6 @@ def test_markup_in_user_text_is_escaped() -> None:
     assert payload in text
     assert "Reason with <b>x</b> & <script> inside" in text
     assert "Step with <b>x</b> & <script> inside" in text
-    assert "IN THE COURT OF <i>Court</i> & Co" in text
+    assert "Before: <i>Court</i> & Co" in text
     assert "&lt;" not in text
     assert "&amp;" not in text
