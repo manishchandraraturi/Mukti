@@ -53,8 +53,23 @@ function draftFromExtraction(extraction: ExtractionResult): CaseInput {
   };
 }
 
+const SAMPLE_ORDER_TEXT = [
+  "FICTIONAL SAMPLE COURT ORDER",
+  "IN THE COURT OF THE JUDICIAL MAGISTRATE FIRST CLASS, SAMPLE DISTRICT",
+  "Bail Application No. BA-479-2026",
+  "In re: Accused Sample Alias (fictional)",
+  "FIR No. 214/2024, Police Station Sample Nagar",
+  "Offence under Section 379 IPC.",
+  "The accused was arrested on 10/01/2025 and has remained in judicial custody since.",
+  "The accused is a first-time offender with no previous conviction.",
+  "No other case is pending against the accused.",
+].join("\n");
+
 function formatApiError(err: unknown): string {
   if (err instanceof ApiClientError) {
+    if (err.status === 415 || err.code === "UNSUPPORTED_FILE") {
+      return `${err.code}: ${err.message} Accepted file types: .txt, .pdf, .jpg, .png.`;
+    }
     return `${err.code}: ${err.message}`;
   }
   if (err instanceof Error) {
@@ -179,12 +194,25 @@ export function AnalyzePage(): JSX.Element {
           </div>
 
           <div className="flex flex-col gap-2">
-            <label
-              htmlFor="order-text-input"
-              className="text-xs font-semibold uppercase tracking-[0.06em] text-ink-500"
-            >
-              Or Paste Order Text
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="order-text-input"
+                className="text-xs font-semibold uppercase tracking-[0.06em] text-ink-500"
+              >
+                Or Paste Order Text
+              </label>
+              <Button
+                variant="secondary"
+                size="small"
+                disabled={analyzing}
+                onClick={() => {
+                  setPastedText(SAMPLE_ORDER_TEXT);
+                  setErrorMessage(null);
+                }}
+              >
+                Load sample order
+              </Button>
+            </div>
             <textarea
               id="order-text-input"
               rows={6}
@@ -208,6 +236,16 @@ export function AnalyzePage(): JSX.Element {
 
       {extraction && draft ? (
         <div className="flex flex-col gap-6">
+          {draft.sections.length === 0 ? (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-sm border border-border-strong bg-saffron-100 px-4 py-3 text-sm text-ink-900"
+            >
+              <AlertCircle size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-saffron-600" aria-hidden="true" />
+              <span>No offence sections found. Is this a court order? Try the sample.</span>
+            </div>
+          ) : null}
+
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <EvidenceViewer extraction={extraction} activeField={activeField} />
             <AnalyzeForm

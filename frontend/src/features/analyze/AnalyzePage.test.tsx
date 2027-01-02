@@ -156,7 +156,58 @@ describe("AnalyzePage", () => {
 
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent(
-        "UNSUPPORTED_FILE: Binary file is not supported.",
+        "UNSUPPORTED_FILE: Binary file is not supported. Accepted file types: .txt, .pdf, .jpg, .png.",
+      );
+    });
+  });
+
+  it("loads fictional sample order text when Load sample order is clicked", () => {
+    render(
+      <MemoryRouter>
+        <AnalyzePage />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Load sample order" }));
+    const textarea = screen.getByLabelText("Or Paste Order Text") as HTMLTextAreaElement;
+    expect(textarea.value).toContain("FICTIONAL SAMPLE COURT ORDER");
+    expect(textarea.value).toContain("Section 379 IPC");
+    expect(textarea.value).toContain("first-time offender");
+  });
+
+  it("shows guidance message when zero offence sections are returned", async () => {
+    stubFetch(async () => {
+      return new Response(
+        JSON.stringify({
+          extraction: {
+            fields: {},
+            case_draft: { sections: [] },
+            text: "Random unrelated note.",
+            source_document_id: null,
+            ocr: { backend: null, status: "not_needed" },
+            ai: { status: "disabled", model: null },
+            warnings: [],
+          },
+          preview: null,
+        }),
+        { status: 200 },
+      );
+    });
+
+    render(
+      <MemoryRouter>
+        <AnalyzePage />
+      </MemoryRouter>,
+    );
+
+    fireEvent.change(screen.getByLabelText("Or Paste Order Text"), {
+      target: { value: "Random unrelated note." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Analyze Text" }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "No offence sections found. Is this a court order? Try the sample.",
       );
     });
   });

@@ -33,8 +33,22 @@ def test_health_without_gemini_key(client: TestClient) -> None:
     assert body["demo_mode"] is True
 
 
+def test_health_with_gemini_key_but_missing_model(
+    client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """AI status is not_configured when GEMINI_API_KEY is set without GEMINI_MODEL."""
+    monkeypatch.setenv("GEMINI_API_KEY", "test-dummy-key-value")
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["ai"] == {"status": "not_configured", "model": None}
+
+
 def test_health_with_gemini_key(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    """AI status is ok and reports configured model when GEMINI_API_KEY is set."""
+    """AI status is ok and reports configured model when both key and model are set."""
     monkeypatch.setenv("GEMINI_API_KEY", "test-dummy-key-value")
     monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
 
