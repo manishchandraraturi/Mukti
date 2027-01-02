@@ -7,6 +7,7 @@ pypdfium2
 python-multipart
 pytesseract
 pytest
+reportlab
 ruff
 slowapi
 sqlmodel
