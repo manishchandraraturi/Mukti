@@ -67,16 +67,20 @@ def _is_tesseract_available(tesseract_cmd: str) -> bool:
 
 
 def _is_gemini_available(settings: Settings) -> bool:
-    """Return True when AI extraction is enabled and an API key is configured."""
-    return settings.ai_extraction_enabled and bool(settings.gemini_api_key)
+    """Return True when AI extraction is enabled and both key and model are configured."""
+    return (
+        settings.ai_extraction_enabled
+        and bool(settings.gemini_api_key.strip())
+        and bool(settings.gemini_model.strip())
+    )
 
 
 def _resolve_ai_health(settings: Settings) -> AiHealth:
     """Compute truthful AI status without hard-coding availability."""
     if not settings.ai_extraction_enabled:
         return AiHealth(status="disabled", model=None)
-    if settings.gemini_api_key:
-        return AiHealth(status="ok", model=settings.gemini_model or None)
+    if settings.gemini_api_key.strip() and settings.gemini_model.strip():
+        return AiHealth(status="ok", model=settings.gemini_model.strip())
     return AiHealth(status="not_configured", model=None)
 
 
