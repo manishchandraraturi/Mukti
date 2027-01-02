@@ -70,6 +70,9 @@ function formatApiError(err: unknown): string {
     if (err.status === 415 || err.code === "UNSUPPORTED_FILE") {
       return `${err.code}: ${err.message} Accepted file types: .txt, .pdf, .jpg, .png.`;
     }
+    if (err.status === 422 && /case_id/i.test(err.message)) {
+      return `${err.code}: ${err.message} Edit Case ID to use only letters, numbers, dot, dash, or underscore (no /).`;
+    }
     return `${err.code}: ${err.message}`;
   }
   if (err instanceof Error) {

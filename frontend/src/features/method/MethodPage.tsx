@@ -2,6 +2,7 @@ import { CheckCircle2, ExternalLink, Scale, ShieldAlert } from "lucide-react";
 import { useCallback, useEffect, useState, type JSX } from "react";
 import { useNavigate } from "react-router-dom";
 
+import doodleWindowUrl from "../../assets/doodle-window.svg";
 import { Card } from "../../components/Card";
 import { ErrorState } from "../../components/ErrorState";
 import { Skeleton } from "../../components/Skeleton";
@@ -81,13 +82,34 @@ export function MethodPage(): JSX.Element {
 
   return (
     <section className="flex flex-col gap-8">
-      <div>
-        <h1 className="font-display text-[36px] font-semibold leading-[44px] text-ink-900 sm:text-[40px] sm:leading-[48px]">
-          Method &amp; Evidence
-        </h1>
-        <p className="mt-1 text-[15px] leading-6 text-ink-700">
-          BNSS Section 479 rules as implemented, offence-section law table, and live evaluation results.
-        </p>
+      {/* Dark navy deck-cover hero band */}
+      <div className="relative overflow-hidden rounded-md bg-navy-900 px-6 py-8 text-ink-inverse shadow-2 sm:px-8 sm:py-10">
+        <div
+          aria-hidden="true"
+          className="mukti-hero-halo pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-pill"
+        />
+        <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-saffron-500">
+              BNSS Section 479 · Open Decision Support
+            </p>
+            <h1 className="mt-2 font-display text-[36px] font-semibold leading-[44px] text-ink-inverse sm:text-[40px] sm:leading-[48px]">
+              Method &amp; Evidence
+            </h1>
+            <p className="mt-2 text-[15px] leading-6 text-paper">
+              Rules as implemented, offence-section law table with official source links, and live
+              evaluation results. A human always reads the court order and decides.
+            </p>
+          </div>
+          <div className="shrink-0 self-start rounded-md bg-surface p-2 shadow-1 sm:self-center">
+            <img
+              src={doodleWindowUrl}
+              alt=""
+              aria-hidden="true"
+              className="h-24 w-24 select-none sm:h-28 sm:w-28"
+            />
+          </div>
+        </div>
       </div>
 
       {/* Law disclaimer */}
@@ -212,7 +234,7 @@ export function MethodPage(): JSX.Element {
                         <a
                           href={sec.source_url}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-semibold text-ink-900 underline decoration-border-strong underline-offset-2 hover:text-saffron-600"
                         >
                           Source
