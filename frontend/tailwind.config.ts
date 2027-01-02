@@ -26,6 +26,10 @@ const config: Config = {
           500: "var(--saffron-500)",
           600: "var(--saffron-600)",
         },
+        navy: {
+          900: "var(--navy-900)",
+        },
+        halo: "var(--halo)",
         status: {
           "overdue-fg": "var(--overdue-fg)",
           "overdue-bg": "var(--overdue-bg)",

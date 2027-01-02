@@ -1,10 +1,13 @@
 :root {
   /* surfaces */
-  --paper: #F7F4EC;
+  --paper: #F4F6FB;
   --surface: #FFFFFF;
-  --surface-sunk: #EFEBDF;
-  --border: #D9D3C3;
-  --border-strong: #B9B2A0;
+  --surface-sunk: #E9EDF6;
+  --border: #D5DCEA;
+  --border-strong: #B4BFD6;
+  /* deck theme */
+  --navy-900: #0B1426;
+  --halo: #9FB3D9;
   /* text */
   --ink-900: #1B2A41;
   --ink-700: #34465F;

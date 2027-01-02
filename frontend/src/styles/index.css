@@ -29,6 +29,24 @@
   );
 }
 
+.mukti-orb-halo {
+  background-color: var(--halo);
+  opacity: 0.35;
+  filter: blur(70px);
+}
+
+.mukti-orb-saffron {
+  background-color: var(--saffron-500);
+  opacity: 0.14;
+  filter: blur(70px);
+}
+
+.mukti-hero-halo {
+  background-color: var(--halo);
+  opacity: 0.25;
+  filter: blur(70px);
+}
+
 @keyframes mukti-shimmer {
   0% {
     opacity: 0.55;
