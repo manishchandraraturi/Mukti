@@ -76,6 +76,7 @@ export function AnalyzeForm({
         <div className="mb-1 flex items-center justify-end">{confidenceBadge(fields.case_id)}</div>
         <TextField
           label="Case ID"
+          helperText="Allowed: letters, numbers, dot, dash, underscore (max 64 chars, no /)"
           value={draft.case_id}
           onFocus={() => onFocusField("case_id")}
           onChange={(e) => onChange({ ...draft, case_id: e.target.value })}

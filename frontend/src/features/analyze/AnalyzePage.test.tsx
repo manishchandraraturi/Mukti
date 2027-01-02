@@ -112,6 +112,9 @@ describe("AnalyzePage", () => {
     });
 
     expect(screen.getAllByText(/High 90% · regex/).length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.getByText("Allowed: letters, numbers, dot, dash, underscore (max 64 chars, no /)"),
+    ).toBeInTheDocument();
 
     fireEvent.focus(screen.getByDisplayValue("BA-101/2026"));
     expect(screen.getByText("Highlighting evidence for case_id.")).toBeInTheDocument();

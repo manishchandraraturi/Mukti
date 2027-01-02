@@ -23,6 +23,7 @@ describe("MethodPage", () => {
               max_term_label: "3 years",
               life_or_death_option: false,
               verified: false,
+              source_url: "https://www.indiacode.nic.in/",
             },
           ],
         };
@@ -43,6 +44,10 @@ describe("MethodPage", () => {
 
     expect(screen.getByText(/General threshold — one-half/i)).toBeInTheDocument();
     expect(screen.getByText("Unverified")).toBeInTheDocument();
+    const sourceLink = screen.getByRole("link", { name: "Source" });
+    expect(sourceLink).toHaveAttribute("href", "https://www.indiacode.nic.in/");
+    expect(sourceLink).toHaveAttribute("target", "_blank");
+    expect(sourceLink).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByText("No evaluation run recorded yet")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Barred window with a bird" })).toBeInTheDocument();
   });
