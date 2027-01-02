@@ -182,7 +182,7 @@ def _header_story(
     court_text = case.court if case.court else "[to be filled]"
     story: list[object] = [
         Paragraph("DRAFT", styles["draft"]),
-        Paragraph(f"IN THE COURT OF {_esc(court_text)}", styles["court"]),
+        Paragraph(f"Before: {_esc(court_text)}", styles["court"]),
         Paragraph(escape(TITLE_TEXT), styles["title"]),
         Paragraph(
             "Applicant: The Superintendent, " + escape("<jail to be filled>"), styles["body"]

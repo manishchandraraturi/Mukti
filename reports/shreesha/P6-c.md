@@ -68,13 +68,58 @@ NONE
 
 ## 5. Commands run (RAW output, last ~30 lines each)
 
-`python -m ruff check .` and `python -m ruff format --check app/pdf app/api tests/pdf tests/api_cases` (from `backend/`):
+`python -m ruff check .` and `python -m pytest -q` (from `backend/`, after the header change to "Before: <court>"):
 ```
-1 file left unchanged
 All checks passed!
 RUFF_CHECK_EXIT=0
-14 files already formatted
-RUFF_FORMAT_OURS_EXIT=0
+........................................................................ [ 41%]
+........................................................................ [ 82%]
+s.............................                                           [100%]
+============================== warnings summary ===============================
+..\..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\shree\AppData\Local\Programs\Python\Python313\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/api_analyze/test_analyze_and_calculate.py::test_calculate_valid_and_negative_cases
+  C:\Users\shree\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\telemetry\_api.py:251: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    return function(**arguments)
+
+tests/api_analyze/test_analyze_and_calculate.py: 1 warning
+tests/api_cases/test_application_pdf.py: 1 warning
+tests/api_cases/test_cases_read.py: 5 warnings
+tests/api_cases/test_cases_write.py: 3 warnings
+tests/health/test_router_wiring.py: 1 warning
+  C:\Users\shree\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\_exception_handler.py:59: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    response = await handler(conn, exc)  # type: ignore[arg-type]
+
+tests/api_cases/test_application_pdf.py::test_pdf_route_missing_case_returns_404
+tests/api_cases/test_cases_read.py::test_list_status_filter_and_bad_status
+tests/api_cases/test_cases_read.py::test_get_case_200_and_404
+tests/api_cases/test_cases_read.py::test_audit_newest_first_and_unknown_case_404
+tests/api_cases/test_cases_read.py::test_delete_demo_204_then_404
+tests/api_cases/test_cases_read.py::test_delete_non_demo_403_and_missing_404
+tests/api_cases/test_cases_write.py::test_patch_missing_case_404_and_invalid_patch_422
+tests/health/test_router_wiring.py::test_cases_negative_validation_and_not_found
+  C:\Users\shree\Documents\Mukti\backend\app\main.py:256: StarletteDeprecationWarning: 'HTTP_413_REQUEST_ENTITY_TOO_LARGE' is deprecated. Use 'HTTP_413_CONTENT_TOO_LARGE' instead.
+    _http_status_to_code(exc.status_code),
+
+tests/api_cases/test_application_pdf.py::test_pdf_route_missing_case_returns_404
+tests/api_cases/test_cases_read.py::test_list_status_filter_and_bad_status
+tests/api_cases/test_cases_read.py::test_get_case_200_and_404
+tests/api_cases/test_cases_read.py::test_audit_newest_first_and_unknown_case_404
+tests/api_cases/test_cases_read.py::test_delete_demo_204_then_404
+tests/api_cases/test_cases_read.py::test_delete_non_demo_403_and_missing_404
+tests/api_cases/test_cases_write.py::test_patch_missing_case_404_and_invalid_patch_422
+tests/health/test_router_wiring.py::test_cases_negative_validation_and_not_found
+  C:\Users\shree\Documents\Mukti\backend\app\main.py:256: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    _http_status_to_code(exc.status_code),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+173 passed, 1 skipped, 29 warnings in 32.05s
+PYTEST_ALL_EXIT=0
 ```
 
 Function and file length check (AGENTS.md section 6: files ≤ 300 lines, functions ≤ 50 lines):
@@ -133,13 +178,14 @@ The 1 skipped test and the warnings are pre-existing (anyio `CallSpec2`, Starlet
 
 ## 7. Acceptance criteria from docs/phases.md
 - [x] `backend/app/pdf/application.py`: `build_application_pdf(case, result) -> bytes` with reportlab. — Implemented pure; tests build PDFs and pypdf opens them.
-- [x] Layout per docs/architecture.md section 10; DRAFT marking; all user text escaped. — Tests check each layout part, DRAFT mark, footer on every page, escaping.
+- [x] Layout per docs/architecture.md section 10 (court header reads "Before: <court>" per Manish's instruction); DRAFT marking; all user text escaped. — Tests check each layout part, DRAFT mark, footer on every page, escaping.
 - [x] `GET /api/cases/{case_id}/application.pdf`; test that the PDF text contains the case number and eligible date. — `test_pdf_route_returns_pdf_with_case_number_and_eligible_date` passes.
 - [x] PDF opens and reads cleanly. — pypdf reads all test PDFs; page 1 rendered and viewed as an image.
 - [x] A case that is NOT_ELIGIBLE refuses with a clear error (negative test). — 409 `APPLICATION_NOT_AVAILABLE` with message naming NOT_ELIGIBLE; test `test_pdf_route_same_day_negative_and_other_statuses_refused`; pure test `test_not_eligible_result_is_refused`.
 
 ## 8. Deviations from docs or prompt
-- The prompt says "Unknown values (None) print as 'Not known'". The court header follows the exact architecture.md section 10 text instead: a missing court prints `[to be filled]` in "IN THE COURT OF [to be filled]". All other None values print "Not known".
+- Manish's instruction changes the court header line to "Before: <court>" (deviation from docs/architecture.md section 10, which still says "IN THE COURT OF <court or [to be filled]>"). A missing court prints "Before: [to be filled]"; the court text stays escaped. The seed data is unchanged.
+- The prompt says "Unknown values (None) print as 'Not known'". The missing court prints `[to be filled]` in "Before: [to be filled]". All other None values print "Not known".
 - The PDF route checks the status by catching `ApplicationNotAvailableError` from the pure builder instead of duplicating the status check, so both layers refuse NOT_YET, DUE_SOON and NOT_ELIGIBLE with the same rule. The 409 error envelope has `details: {"status": "<status>"}` (docs/api.md only fixes the envelope keys).
 - The footer font is 7 pt so the exact footer sentence fits on one line within the 20 mm margins (measured width 444.7 pt vs 481.9 pt available).
 - The prayer uses "bail or, where the accused is a first-time offender, on bond" (architecture.md says "bail/bond") and avoids "must be released" per docs/law-rules.md section 5.
