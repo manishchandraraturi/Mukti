@@ -8,6 +8,7 @@ import { AnalyzePage } from "../features/analyze/AnalyzePage";
 import { CaseDetailPage } from "../features/case/CaseDetailPage";
 import { MethodPage } from "../features/method/MethodPage";
 import { QueuePage } from "../features/queue/QueuePage";
+import { StoryPage } from "../features/story/StoryPage";
 
 function ShellLayout(): JSX.Element {
   return (
@@ -20,6 +21,7 @@ function ShellLayout(): JSX.Element {
 export function AppRoutes(): JSX.Element {
   return (
     <Routes>
+      <Route path="/story" element={<StoryPage />} />
       <Route element={<ShellLayout />}>
         <Route path="/" element={<QueuePage />} />
         <Route path="/analyze" element={<AnalyzePage />} />
