@@ -7,6 +7,7 @@ export interface TopBarProps {
 }
 
 const NAV_ITEMS = [
+  { to: "/story", label: "Story", end: false },
   { to: "/", label: "Review Queue", end: true },
   { to: "/analyze", label: "New Analysis", end: false },
   { to: "/method", label: "Method", end: false },
