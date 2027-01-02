@@ -1,0 +1,11 @@
+file,order_type,holdout,case_id,accused_alias,sections,max_term_days,detention_start_date,first_time_offender,delay_by_accused_days,other_cases_pending,as_of_date,expected_status,expected_eligible_date
+orders/order_01.txt,typed_en,false,BA-101/2026,Ravi Kumbhar (fictional),IPC 379,1095,2025-10-10,true,0,false,2026-12-05,OVERDUE,2026-10-10
+orders/order_02.txt,typed_en,false,BA-102/2026,Sunita Pawar (fictional),IPC 420,2555,2024-06-01,true,30,false,2026-12-05,OVERDUE,2026-10-31
+orders/order_03.txt,typed_en,false,BA-103/2026,Imran Sheikh (fictional),IPC 324,1095,2025-12-18,true,0,false,2026-12-05,DUE_SOON,2026-12-18
+orders/order_04.txt,typed_en,false,BA-104/2026,Meena Solanki (fictional),IPC 504,730,2026-06-10,true,25,false,2026-12-05,NOT_YET,2027-03-06
+orders/order_05.txt,typed_en,false,BA-105/2026,Arjun Bhosale (fictional),IPC 406,1095,2026-02-01,false,0,false,2026-12-05,NOT_YET,2027-08-03
+orders/order_06.txt,typed_en,false,SC-11/2024,Dinesh Wagh (fictional),IPC 302,,2023-05-10,true,0,false,2026-12-05,NOT_ELIGIBLE,
+orders/order_07.txt,typed_en,false,SC-12/2024,Farhan Qureshi (fictional),IPC 307,,2023-08-15,false,15,false,2026-12-05,NOT_ELIGIBLE,
+orders/order_08.txt,typed_en,false,BA-106/2026,Kiran Gaikwad (fictional),IPC 379,1095,2025-10-01,true,0,true,2026-12-05,NEEDS_REVIEW,2026-10-01
+orders/order_09.txt,typed_en,false,BA-107/2026,Sanjay Tandel (fictional),IPC 420,2555,2024-08-01,,0,false,2026-12-05,NEEDS_REVIEW,2026-12-01
+orders/order_10.txt,typed_en,false,BA-108/2026,Pooja Rane (fictional),IPC 506,730,2025-05-10,false,10,false,2026-12-05,OVERDUE,2026-05-20
